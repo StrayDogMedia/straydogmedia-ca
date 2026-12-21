@@ -2,6 +2,22 @@
   "channel": "https://www.youtube.com/@StrayDogMedia_ca",
   "videos": [
     {
+      "id": "UWoGgPm_HE8",
+      "title": "Howick Santa Claus Parade 2026",
+      "published": "2026-12-21",
+      "thumb": "https://i.ytimg.com/vi/UWoGgPm_HE8/hq720.jpg",
+      "thumbFallback": "https://i.ytimg.com/vi/UWoGgPm_HE8/hqdefault.jpg",
+      "blurb": ""
+    },
+    {
+      "id": "_mX16p4wUKc",
+      "title": "Stew & Alice 🎄 Noël à Ormstown • Christmas in Ormstown | 2026",
+      "published": "2026-12-21",
+      "thumb": "https://i.ytimg.com/vi/_mX16p4wUKc/hq720.jpg",
+      "thumbFallback": "https://i.ytimg.com/vi/_mX16p4wUKc/hqdefault.jpg",
+      "blurb": "Here’s Stew & Alice’s Christmas concert, recorded December 19, 2026 at the Village Church of the Nazarene in Ormstown. Listen for the moment"
+    },
+    {
       "id": "_qIkIZM7jsM",
       "title": "Ormstown fire Nov 8 2026",
       "published": "2026-11-11",
@@ -47,22 +63,6 @@
       "published": "2026-11-02",
       "thumb": "https://i.ytimg.com/vi/Ki_wyDWPVHs/hq720.jpg",
       "thumbFallback": "https://i.ytimg.com/vi/Ki_wyDWPVHs/hqdefault.jpg",
-      "blurb": "Black Creek is back at the Ormstown Pro Rodeo!!"
-    },
-    {
-      "id": "OVCLRqPk2os",
-      "title": "STRAY is live!",
-      "published": "2026-11-02",
-      "thumb": "https://i.ytimg.com/vi/OVCLRqPk2os/hq720.jpg",
-      "thumbFallback": "https://i.ytimg.com/vi/OVCLRqPk2os/hqdefault.jpg",
-      "blurb": "Black Creek is back at the Ormstown Pro Rodeo!!"
-    },
-    {
-      "id": "8xG3yX-7AQU",
-      "title": "STRAY is live!",
-      "published": "2026-11-02",
-      "thumb": "https://i.ytimg.com/vi/8xG3yX-7AQU/hq720.jpg",
-      "thumbFallback": "https://i.ytimg.com/vi/8xG3yX-7AQU/hqdefault.jpg",
       "blurb": "Black Creek is back at the Ormstown Pro Rodeo!!"
     }
   ]
