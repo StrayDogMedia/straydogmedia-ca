@@ -2,7 +2,7 @@
 
 The Stray Dog Media website — a static, GitHub-hosted, **bilingual (FR/EN)**
 multi-page site with its own design system. Built as the **twin of strAI.ca**:
-same conventions and cross-links, its own orange brand.
+same conventions and cross-links, its own charcoal-and-blush brand.
 
 **Positioning:** the **video & livestream studio of the Haut-Saint-Laurent** —
 for local businesses, non-profits, municipalities and community events.
@@ -30,10 +30,10 @@ Placeholder portfolio + a Formspree endpoint to wire up. Not yet live.
 | `assets/css/base.css` | Reset + branded element defaults. |
 | `assets/css/components.css` | Reusable UI, sharing strAI's class conventions (`.eyebrow`, `.btn-primary/.btn-ghost`, `#nav`, `.gs-reveal`, forms). |
 | `assets/js/main.js` | Sibling of strAI's `app.js`: bilingual toggle, theme, nav, mobile menu, GSAP reveals, Formspree submit. |
-| `assets/brand/` | Logo / favicon pulled from the current live site. |
+| `assets/brand/` | SDM lockup (dark + ink versions), favicon, mascot (banners/intros only). |
 
-- **Palette:** Ink `#101014`, Paper `#FAF8F3`, Signal Orange `#FF4A1C` + warm neutral ramp.
-- **Type:** Space Grotesk (display) · Inter (body) · Space Mono (eyebrows/meta).
+- **Palette:** Charcoal `#191919`, Blush `#F8D5D0`, Paper `#FFFFFF` + a true-grey ramp. Fade `rgba(25,25,25,0.85)` over footage. No red on the site except the YouTube subscribe button.
+- **Type:** Open Sans only (300 / 400 / 700 / 800). Bold sentence-case headlines, Light leads, Bold uppercase kickers.
 - **Bilingual:** FR default; `data-fr` / `data-en` attributes, `#lang-btn` toggles, persists via `localStorage`.
 - **Twin to strAI:** every page cross-links strAI.ca (strAI already links back to SDM).
 
