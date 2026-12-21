@@ -189,12 +189,6 @@
 .card-icon svg { width: 100%; height: 100%; fill: none; stroke: currentColor; stroke-width: 1.7; }
 .card-title { font-size: var(--step-2); margin-top: var(--space-xs); }
 .card-body { color: var(--text-muted); margin-top: var(--space-2xs); }
-/* Empty-state tile used while real media is pending. */
-.card-placeholder {
-  min-height: 16rem; display: grid; place-items: center;
-  color: var(--text-subtle); font-weight: var(--weight-bold);
-  text-transform: uppercase; letter-spacing: var(--tracking-kicker);
-}
 
 /* ---- Grid ------------------------------------------------ */
 .grid { display: grid; gap: var(--space-md); }
@@ -345,6 +339,20 @@ footer a:hover { color: var(--text); text-decoration: underline; text-decoration
   box-shadow: var(--shadow-float);
 }
 .reel--featured { grid-column: 1 / -1; aspect-ratio: 16 / 7; }
+/* Vertical cuts (Shorts / Reels): true 9:16 tiles, capped so they don't balloon. */
+.reel-grid--tall { grid-template-columns: repeat(auto-fill, minmax(9.5rem, 15.5rem)); }
+.reel--tall { aspect-ratio: 9 / 16; }
+.reel--tall .reel__overlay { padding: var(--space-sm); }
+.reel--tall .reel__title { font-size: var(--step-0); }
+/* Grid tiles carry longer titles than the featured reel: smaller type, and the
+   play button rides high so the two never collide. */
+.reel:not(.reel--featured) .reel__title { font-size: var(--step-0); }
+.reel:not(.reel--featured):not(.reel--tall) .reel__play { top: 36%; width: 3rem; height: 3rem; }
+/* Work page: grouped sections under the featured reel. */
+.reel-group { margin-top: var(--space-xl); }
+.reel-group__head { margin-bottom: var(--space-md); }
+.reel-group__head h2 { font-size: var(--step-2); }
+.reel-group__head p { margin-top: var(--space-2xs); }
 @media (max-width: 40rem) { .reel--featured { aspect-ratio: 16 / 9; } }
 .reel__media, .reel__vid {
   position: absolute; inset: 0; width: 100%; height: 100%;
