@@ -67,27 +67,41 @@ form for higher-intent municipal/business leads. Say the word and I'll wire it i
 
 ## 4. Design decisions
 
-**v0.3 — "refined but dangerous" (2026-07-31).** Realigned to the YouTube brand art:
-black canvas, red bite, the dog mascot. See `design-system.html`. Not locked — this is
-the pass to react to before Design formalizes it.
+**v0.5 — "light fade" (2026-12-20).** Restyled to match the thumbnails, reels and livestream
+graphics, and the SDM Design System. Visual change only: copy, page structure, the bilingual
+toggle and the YouTube feed are untouched. See `design-system.html` for the living guide.
 
-- Palette: Film Black `#0A0909`, Blood Red `#D72229`, Dried Blood `#7E0F14`,
-  Hot Red `#F04148` (red-as-text on black), Bone `#F4F1EC`. Warm charcoal ramp, never blue-grey.
-- Type: **Archivo** variable (display, caps, wght 800 / wdth 88%) · Inter (body) · Space Mono (kickers/meta).
-- Shape: near-square radii (1–4px). Pills survive on chips and toggles only.
-- Texture: fixed film-grain layer + vignette over every page; red bloom in the hero.
-- Signature moves: `.slab` (word knifed out on red) · `.spec-row` (four-up capability strip)
-  · `.band-red` (the closing bark) · `.stage` (forces film black in both themes).
-- Dark is the CSS default, not a JS afterthought. Light theme = bone paper, black masthead.
+- Palette: Charcoal `#191919` (ground, dark stays the default theme), Blush `#F8D5D0`
+  (the pink of STRAY DOG; kickers, links, focus rings, accents; 13:1 on charcoal),
+  Paper `#FFFFFF` (headlines and body on charcoal). True-grey neutral ramp between them.
+- Fade: `rgba(25,25,25,0.85)` over footage and video — charcoal, never pure black. The
+  bottom fade eases in from about halfway down (`--grad-fade`).
+- Red `#FF0000` is for banners, channel art and intros only. It is **off the site**; the one
+  exception is the YouTube subscribe button (`.btn-yt`), which stays YouTube red.
+- Type: **Open Sans only** (300 / 400 / 700 / 800). Headlines are Bold in sentence or title
+  case, never uppercase. Kickers are Bold, uppercase, 0.02em, blush. Leads and second lines
+  are Light. Mono is gone.
+- Shape: photos, video, cards and panels are square and run edge to edge (radius 0);
+  buttons, chips and inputs are 8px. No glows, no film grain, no vignette.
+- Light theme: blush fails contrast on white (1.4:1), so it is never text there. Kickers and
+  links are charcoal; blush appears only as a fill with charcoal text, or as a rule/underline.
+  `.stage` (hero) and `.band-cta` keep the charcoal ground in both themes.
+- Logo: the SDM lockup (camera-and-paw icon + STRAY DOG MEDIA) in the nav and footer, two
+  exports in `assets/brand/` (white/blush for dark, charcoal "ink" for light). Cut from the
+  "Live and Unleashed — Logo band" thumbnail; replace with the master vector when it exists.
+- Mascot: per the design system, Stray is for banners, intros and outros — removed from the
+  hero. `assets/brand/mascot-dog.png` stays in the repo.
+- Signature moves: `.slab` (phrase on a blush block) · `.spec-row` (four-up capability strip)
+  · `.band-cta` (the closing CTA band, was `.band-red`) · `.stage` (forces charcoal).
 - Sibling of strAI: shared class conventions, bilingual + theme toggles, GSAP reveals, cross-links.
-  Red now sits opposite strAI's cyan — the pair reads as a deliberate set.
 - Hosting target: static GitHub Pages, custom domain via `CNAME`.
+
+Superseded: v0.3 "refined but dangerous" (film black, blood red, three-family type stack,
+grain + vignette, mascot hero).
 
 **Blocked on assets** (site codes around them gracefully in the meantime):
 
-- [ ] `assets/brand/mascot-dog.png` — transparent-background dog cutout. Drives the hero;
-      it removes itself if absent, so the hero right side is empty until it lands.
-- [ ] `assets/brand/logo-*.png` — the nav/footer mark is still the old monochrome camera-paw.
+- [ ] Master vector (SVG/AI) of the lockup — the current PNGs are cut from a 1280×720 thumbnail.
 - [ ] `og:image` — the YouTube banner art, cropped 1200×630, for link previews.
 - [ ] **Real figures for the `.stat-strip`** — events documented, hours streamed, years
       active, communities covered. The component is built and demoed in

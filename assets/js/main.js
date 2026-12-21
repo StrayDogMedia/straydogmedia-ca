@@ -86,21 +86,6 @@ document.querySelectorAll('a[href^="#"]').forEach(a => {
   });
 });
 
-/* --- Cursor glow (desktop only) --- */
-const glow = document.getElementById('cursor-glow');
-if (glow && !('ontouchstart' in window)) {
-  let mx = 0, my = 0, gx = 0, gy = 0;
-  document.addEventListener('mousemove', e => { mx = e.clientX; my = e.clientY; });
-  (function loop() {
-    gx += (mx - gx) * 0.08; gy += (my - gy) * 0.08;
-    glow.style.left = gx + 'px'; glow.style.top = gy + 'px';
-    requestAnimationFrame(loop);
-  })();
-  glow.style.opacity = '1';
-} else if (glow) {
-  glow.style.display = 'none';
-}
-
 /* --- GSAP scroll reveals (shared). If GSAP is absent or the user
        prefers reduced motion, reveal everything immediately. --- */
 const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;

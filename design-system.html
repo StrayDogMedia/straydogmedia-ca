@@ -9,7 +9,7 @@
   <link rel="icon" href="/assets/brand/favicon-32.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..100,400..900&family=Inter:wght@400;500;600&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@300;400;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="/assets/css/tokens.css">
   <link rel="stylesheet" href="/assets/css/base.css">
   <link rel="stylesheet" href="/assets/css/components.css">
@@ -17,25 +17,33 @@
     .guide-head { padding-block: var(--space-xl) var(--space-lg); border-bottom: 1px solid var(--border); }
     .guide-section { padding-block: var(--space-xl); border-bottom: 1px solid var(--border); }
     .guide-h { font-size: var(--step-3); margin-bottom: var(--space-md); }
+    .guide-sub { font-size: var(--step-1); margin: var(--space-lg) 0 var(--space-sm); }
+    .guide-note { font-size: var(--step--1); max-width: 62ch; margin-bottom: var(--space-sm); }
     .row { display: flex; flex-wrap: wrap; gap: var(--space-sm); align-items: center; }
     .swatches { display: grid; grid-template-columns: repeat(auto-fill, minmax(9rem, 1fr)); gap: var(--space-sm); }
     .type-row { display: flex; flex-wrap: wrap; align-items: baseline; gap: 1rem; padding: 0.6rem 0; border-bottom: 1px dashed var(--border); }
-    .type-row .meta { font-family: var(--font-mono); font-size: 0.72rem; color: var(--text-subtle); min-width: 8rem; }
+    .type-row .meta { font-weight: var(--weight-bold); font-size: 0.74rem; text-transform: uppercase; letter-spacing: var(--tracking-kicker); color: var(--text-subtle); min-width: 8rem; }
     .space-demo { display: flex; align-items: flex-end; gap: var(--space-sm); flex-wrap: wrap; }
-    .space-demo div { background: var(--accent); border-radius: var(--radius-xs); }
-    .space-demo span { display:block; font-family: var(--font-mono); font-size: 0.68rem; color: var(--text-subtle); margin-top: 0.4rem; }
+    .space-demo > div > div { background: var(--accent); }
+    .space-demo span { display:block; font-weight: var(--weight-bold); font-size: 0.7rem; color: var(--text-subtle); margin-top: 0.4rem; }
     .principles { display:grid; grid-template-columns: repeat(auto-fit,minmax(19rem,1fr)); gap: var(--space-md); }
+    .fade-demo { position: relative; height: 16rem; background: linear-gradient(135deg, var(--n-300), var(--n-100) 40%, var(--n-400)); overflow: hidden; }
+    .fade-demo .reel__scrim { background: var(--grad-fade); }
+    .fade-demo p { position: absolute; left: var(--space-md); bottom: var(--space-md); color: var(--sdm-paper); font-weight: var(--weight-bold); font-size: var(--step-1); }
+    .contrast { width: 100%; border-collapse: collapse; font-size: var(--step--1); }
+    .contrast th, .contrast td { text-align: left; padding: 0.5rem 0.75rem; border-bottom: 1px solid var(--border); }
+    .contrast th { font-weight: var(--weight-bold); text-transform: uppercase; letter-spacing: var(--tracking-kicker); font-size: 0.74rem; color: var(--text-subtle); }
+    .contrast .pair { display: inline-block; padding: 0.15em 0.6em; border-radius: var(--radius-ui); font-weight: var(--weight-bold); }
+    .scroll-x { overflow-x: auto; }
   </style>
 </head>
 <body>
 
-<div class="cursor-glow" id="cursor-glow"></div>
-
 <nav id="nav">
   <div class="container nav-inner">
     <a class="logo" href="/index.html">
-      <img src="/assets/brand/logo-camera-paw-192.png" alt="Stray Dog Media">
-      <span class="wordmark">Stray Dog <b>Media</b></span>
+      <img class="logo-for-dark" src="/assets/brand/logo-sdm-lockup.png" width="764" height="182" alt="Stray Dog Media">
+      <img class="logo-for-light" src="/assets/brand/logo-sdm-lockup-ink.png" width="764" height="182" alt="">
     </a>
     <div class="nav-links">
       <a href="/index.html">Home</a>
@@ -54,14 +62,14 @@
 
 <header class="guide-head">
   <div class="container">
-    <p class="eyebrow">Design System · v0.4 · sibling of strAI.ca</p>
-    <h1 style="font-size:var(--step-4)">Stray Dog Media</h1>
-    <p class="hero-tag"><span class="slab">Refined but dangerous.</span></p>
-    <p class="lead" style="margin-top:var(--space-sm)">The visual foundation for the site. Driven by <code>assets/css/tokens.css</code> —
-      change a token, it updates across every page. Direction: <b>black canvas, red bite</b> — film black,
-      blood red, bone white, heavy poster caps and a fine grain over everything, pulled from the brand art.
+    <p class="eyebrow">Design System · v0.5 · sibling of strAI.ca</p>
+    <h1 style="font-size:var(--step-4);margin-top:var(--space-xs)">Stray Dog Media</h1>
+    <p class="hero-tag"><span class="slab">Light fade.</span></p>
+    <p class="lead" style="margin-top:var(--space-sm)">The visual foundation for the site, and the same look as our thumbnails, reels and livestream graphics.
+      Driven by <code>assets/css/tokens.css</code> — change a token, it updates across every page. Direction:
+      <b>charcoal ground, blush accents, white type</b>, Open Sans throughout, footage edge to edge under a charcoal fade.
       Built as the <b>twin of strAI.ca</b>: same conventions (bilingual toggle, dark-default theme,
-      <code>.eyebrow</code>, <code>.btn-primary</code>, GSAP reveals), its own black-and-red brand.</p>
+      <code>.eyebrow</code>, <code>.btn-primary</code>, GSAP reveals), its own colours.</p>
     <div class="row" style="margin-top:var(--space-md)">
       <span class="chip">Capture</span><span class="chip">Create</span><span class="chip">Connect</span>
       <span class="chip chip-accent">Video &amp; livestream · Haut-Saint-Laurent</span>
@@ -72,14 +80,14 @@
 <section class="guide-section">
   <div class="container">
     <p class="eyebrow">01 — Principles</p>
-    <h2 class="guide-h">How it should feel</h2>
+    <h2 class="guide-h" style="margin-top:var(--space-xs)">How it should feel</h2>
     <div class="principles">
-      <div class="card"><h3 class="card-title" style="font-size:var(--step-1)">Black is the canvas</h3><p class="card-body">Film black by default, in both themes for hero moments. Video, photography and the dog all sit best in the dark.</p></div>
-      <div class="card"><h3 class="card-title" style="font-size:var(--step-1)">Red is the bite</h3><p class="card-body">One red, used rarely and never as decoration. When it appears — a slab, a band, a rule — it means <em>look here</em>.</p></div>
-      <div class="card"><h3 class="card-title" style="font-size:var(--step-1)">Cut, not rounded</h3><p class="card-body">Corners are 2–4px, motion is fast, nothing floats. Sharp edges read as danger; using them consistently is what keeps it refined.</p></div>
-      <div class="card"><h3 class="card-title" style="font-size:var(--step-1)">Grain over everything</h3><p class="card-body">A fixed noise layer and a vignette stop the black from reading as flat CSS black. Same trick the brand art uses.</p></div>
-      <div class="card"><h3 class="card-title" style="font-size:var(--step-1)">Loud once, quiet after</h3><p class="card-body">One red band and one slab per page, maximum. The restraint everywhere else is what makes the bark land.</p></div>
-      <div class="card"><h3 class="card-title" style="font-size:var(--step-1)">Local, not corporate</h3><p class="card-body">Hard-edged and confident, but bilingual and human — a community storyteller with teeth.</p></div>
+      <div class="card"><h3 class="card-title" style="font-size:var(--step-1)">Charcoal is the ground</h3><p class="card-body">Charcoal <code>#191919</code> by default, never pure black. Video and photography sit best on it, and dark stays the default theme.</p></div>
+      <div class="card"><h3 class="card-title" style="font-size:var(--step-1)">Blush is the accent</h3><p class="card-body">The pink of STRAY DOG in the logo. Kickers, links, focus rings and highlights — 13:1 on charcoal, so it is always readable there.</p></div>
+      <div class="card"><h3 class="card-title" style="font-size:var(--step-1)">Footage runs free</h3><p class="card-body">Photos and video go edge to edge, radius 0. A charcoal fade (85%) eases in from about halfway down so type stays readable.</p></div>
+      <div class="card"><h3 class="card-title" style="font-size:var(--step-1)">One typeface</h3><p class="card-body">Open Sans only. Bold headlines in sentence or title case, Light leads and second lines, small Bold uppercase kickers.</p></div>
+      <div class="card"><h3 class="card-title" style="font-size:var(--step-1)">Soft where you touch it</h3><p class="card-body">Buttons, chips and inputs get an 8px radius. Everything you only look at stays square.</p></div>
+      <div class="card"><h3 class="card-title" style="font-size:var(--step-1)">Red is not on the site</h3><p class="card-body"><code>#FF0000</code> belongs to banners, channel art and intros. The only red here is the YouTube subscribe button, in YouTube's own red.</p></div>
     </div>
   </div>
 </section>
@@ -87,53 +95,81 @@
 <section class="guide-section" id="colors">
   <div class="container">
     <p class="eyebrow">02 — Color</p>
-    <h2 class="guide-h">Palette</h2>
+    <h2 class="guide-h" style="margin-top:var(--space-xs)">Palette</h2>
     <div class="swatches">
-      <div class="swatch"><div class="swatch-chip" style="background:var(--sdm-black)"></div><div class="swatch-meta"><b>Film Black</b><span>--sdm-black · #0A0909</span></div></div>
-      <div class="swatch"><div class="swatch-chip" style="background:var(--sdm-red)"></div><div class="swatch-meta"><b>Blood Red</b><span>--sdm-red · #D72229</span></div></div>
-      <div class="swatch"><div class="swatch-chip" style="background:var(--sdm-red-deep)"></div><div class="swatch-meta"><b>Dried Blood</b><span>--sdm-red-deep · #7E0F14</span></div></div>
-      <div class="swatch"><div class="swatch-chip" style="background:var(--sdm-red-hot)"></div><div class="swatch-meta"><b>Hot Red</b><span>--sdm-red-hot · #F04148</span></div></div>
-      <div class="swatch"><div class="swatch-chip" style="background:var(--sdm-bone)"></div><div class="swatch-meta"><b>Bone</b><span>--sdm-bone · #F4F1EC</span></div></div>
+      <div class="swatch"><div class="swatch-chip" style="background:var(--sdm-charcoal)"></div><div class="swatch-meta"><b>Charcoal</b><span>--sdm-charcoal · #191919</span></div></div>
+      <div class="swatch"><div class="swatch-chip" style="background:var(--sdm-blush)"></div><div class="swatch-meta"><b>Blush</b><span>--sdm-blush · #F8D5D0</span></div></div>
+      <div class="swatch"><div class="swatch-chip" style="background:var(--sdm-paper)"></div><div class="swatch-meta"><b>Paper</b><span>--sdm-paper · #FFFFFF</span></div></div>
+      <div class="swatch"><div class="swatch-chip" style="background:var(--sdm-charcoal)"><div style="height:100%;background:var(--sdm-fade)"></div></div><div class="swatch-meta"><b>Fade</b><span>--sdm-fade · rgba(25,25,25,0.85)</span></div></div>
       <div class="swatch"><div class="swatch-chip" style="background:var(--n-100)"></div><div class="swatch-meta"><b>Neutral 100</b><span>--n-100</span></div></div>
       <div class="swatch"><div class="swatch-chip" style="background:var(--n-300)"></div><div class="swatch-meta"><b>Neutral 300</b><span>--n-300</span></div></div>
       <div class="swatch"><div class="swatch-chip" style="background:var(--n-500)"></div><div class="swatch-meta"><b>Neutral 500</b><span>--n-500</span></div></div>
       <div class="swatch"><div class="swatch-chip" style="background:var(--n-700)"></div><div class="swatch-meta"><b>Neutral 700</b><span>--n-700</span></div></div>
       <div class="swatch"><div class="swatch-chip" style="background:var(--n-900)"></div><div class="swatch-meta"><b>Neutral 900</b><span>--n-900</span></div></div>
+      <div class="swatch"><div class="swatch-chip" style="background:var(--yt-red)"></div><div class="swatch-meta"><b>YouTube red</b><span>--yt-red · .btn-yt only</span></div></div>
     </div>
-    <p class="muted" style="margin-top:var(--space-md);font-size:var(--step--1)">Semantic tokens (<code>--bg</code>, <code>--surface</code>, <code>--text</code>, <code>--accent</code>…) map onto these and flip automatically between light and dark. Components only reference semantic tokens. Red pairs deliberately against strAI's cyan — the two sites read as a matched set, opposite ends of the wheel.</p>
-    <h3 style="font-size:var(--step-1);margin:var(--space-lg) 0 var(--space-sm)">Contrast rules</h3>
-    <ul class="muted" style="font-size:var(--step--1);max-width:62ch">
-      <li><b>Blood Red</b> is a <em>fill</em> colour. White on it clears 5:1 — safe for buttons, slabs and bands.</li>
-      <li><b>Hot Red</b> is red-as-<em>text</em> on black (5:1). Never use Blood Red for body-size text on black.</li>
-      <li><b>Deep Red</b> (<code>--sdm-red-ink</code>) is red-as-text on bone (7:1). The light theme swaps to it automatically.</li>
+    <p class="muted guide-note" style="margin-top:var(--space-md)">The neutral ramp is true grey between charcoal and white — no red tint. Semantic tokens (<code>--bg</code>, <code>--surface</code>, <code>--text</code>, <code>--accent</code>, <code>--accent-text</code>, <code>--rule</code>…) map onto these and flip between light and dark. Components only reference semantic tokens. <code>.stage</code> and <code>.band-cta</code> pin the dark ground in both themes.</p>
+
+    <h3 class="guide-sub">The fade</h3>
+    <p class="muted guide-note">Scrims over footage and video are charcoal at 85%, never pure black. The bottom fade (<code>--grad-fade</code>) eases in from about halfway down. Type on footage is always paper white.</p>
+    <div class="fade-demo"><div class="reel__scrim"></div><p>Type sits in the fade</p></div>
+
+    <h3 class="guide-sub">Theme rules</h3>
+    <ul class="muted guide-note">
+      <li><b>Dark (default):</b> blush is text — kickers (date and place lines), eyebrows, links, focus rings — and a fill with charcoal text on buttons, chips and the slab.</li>
+      <li><b>Light:</b> blush on white is 1.4:1 and fails, so it is <em>never text</em>. Kickers and links are charcoal; blush appears only as a fill with charcoal text, or as a rule / underline.</li>
+      <li><b>Text on a blush fill</b> is always charcoal (<code>--accent-contrast</code>) — 12.9:1.</li>
     </ul>
+
+    <h3 class="guide-sub">Contrast (WCAG)</h3>
+    <p class="muted guide-note">Text needs 4.5:1; 3:1 at 24px and up (or 18.66px bold). Every pair in use clears it.</p>
+    <div class="scroll-x">
+    <table class="contrast">
+      <thead><tr><th>Theme</th><th>Pair</th><th>Ratio</th><th>Needs</th></tr></thead>
+      <tbody>
+        <tr><td>Dark</td><td><span class="pair" style="background:var(--sdm-charcoal);color:var(--sdm-paper)">Paper on charcoal</span></td><td>17.6:1</td><td>4.5</td></tr>
+        <tr><td>Dark</td><td><span class="pair" style="background:var(--sdm-charcoal);color:var(--sdm-blush)">Blush on charcoal</span></td><td>12.9:1</td><td>4.5</td></tr>
+        <tr><td>Dark</td><td><span class="pair" style="background:var(--n-800);color:var(--sdm-blush)">Blush on surface</span></td><td>11.1:1</td><td>4.5</td></tr>
+        <tr><td>Dark</td><td><span class="pair" style="background:var(--surface-2);color:var(--text-subtle)">Subtle on surface-2 (lowest)</span></td><td>5.6:1</td><td>4.5</td></tr>
+        <tr><td>Dark</td><td><span class="pair" style="background:var(--sdm-blush);color:var(--sdm-charcoal)">Charcoal on blush</span></td><td>12.9:1</td><td>4.5</td></tr>
+        <tr><td>Light</td><td><span class="pair" style="background:var(--sdm-paper);color:var(--sdm-charcoal);outline:1px solid var(--border)">Charcoal on white</span></td><td>17.6:1</td><td>4.5</td></tr>
+        <tr><td>Light</td><td><span class="pair" style="background:var(--sdm-paper);color:var(--n-500);outline:1px solid var(--border)">Subtle on white</span></td><td>5.7:1</td><td>4.5</td></tr>
+        <tr><td>Light</td><td><span class="pair" style="background:var(--n-50);color:var(--n-500)">Subtle on grey 50 (lowest)</span></td><td>5.3:1</td><td>4.5</td></tr>
+        <tr><td>Light</td><td><span class="pair" style="background:var(--sdm-paper);color:var(--sdm-blush);outline:1px solid var(--border)">Blush on white — not used</span></td><td>1.4:1</td><td>fails</td></tr>
+        <tr><td>Both</td><td><span class="pair" style="background:var(--yt-red);color:var(--sdm-paper)">Paper on YouTube red</span></td><td>4.0:1</td><td>3 (large text only)</td></tr>
+      </tbody>
+    </table>
+    </div>
   </div>
 </section>
 
 <section class="guide-section" id="type">
   <div class="container">
     <p class="eyebrow">03 — Typography</p>
-    <h2 class="guide-h">Type scale</h2>
+    <h2 class="guide-h" style="margin-top:var(--space-xs)">Type scale</h2>
     <div class="row" style="margin-bottom:var(--space-md);gap:var(--space-lg)">
-      <div><span class="eyebrow">Display</span><p style="font-family:var(--font-display);font-size:var(--step-2);font-weight:800;font-stretch:var(--display-width);text-transform:uppercase">Archivo</p></div>
-      <div><span class="eyebrow">Body</span><p style="font-family:var(--font-body);font-size:var(--step-2)">Inter</p></div>
-      <div><span class="eyebrow">Mono / eyebrow</span><p style="font-family:var(--font-mono);font-size:var(--step-1)">Space Mono</p></div>
+      <div><span class="eyebrow">800 · Wordmark</span><p style="font-size:var(--step-2);font-weight:800">Open Sans</p></div>
+      <div><span class="eyebrow">700 · Headlines</span><p style="font-size:var(--step-2);font-weight:700">Open Sans</p></div>
+      <div><span class="eyebrow">400 · Body</span><p style="font-size:var(--step-2);font-weight:400">Open Sans</p></div>
+      <div><span class="eyebrow">300 · Leads</span><p style="font-size:var(--step-2);font-weight:300">Open Sans</p></div>
     </div>
-    <p class="muted" style="font-size:var(--step--1);max-width:62ch;margin-bottom:var(--space-md)">Display sizes are set in <b>caps, weight 800, width 88%</b> — heavy poster type, packed tight (line-height 0.94). h3/h4 stay sentence case, so the shouting stays rationed.</p>
-    <div class="type-row"><span class="meta">step-5 / h1</span><span style="font-family:var(--font-display);font-weight:800;font-stretch:var(--display-width);text-transform:uppercase;font-size:var(--step-5);line-height:0.94">Capture.</span></div>
-    <div class="type-row"><span class="meta">step-4 / h2</span><span style="font-family:var(--font-display);font-weight:800;font-stretch:var(--display-width);text-transform:uppercase;font-size:var(--step-4);line-height:0.94">Create the story</span></div>
-    <div class="type-row"><span class="meta">step-3 / h3</span><span style="font-family:var(--font-display);font-weight:700;font-size:var(--step-3)">Connect with your people</span></div>
+    <p class="muted guide-note" style="margin-bottom:var(--space-md)">One family, four weights (300 / 400 / 700 / 800). Headlines are <b>Open Sans Bold in sentence or title case — never uppercase</b>. Second lines and leads are Light. Kickers are Bold, uppercase, 0.02em tracking, blush. Uppercase is reserved for kickers and small labels.</p>
+    <div class="type-row"><span class="meta">step-5 / h1</span><span style="font-weight:700;font-size:var(--step-5);line-height:1.06">Capture.</span></div>
+    <div class="type-row"><span class="meta">step-4 / h2</span><span style="font-weight:700;font-size:var(--step-4);line-height:1.06">Create the story</span></div>
+    <div class="type-row"><span class="meta">step-3 / section</span><span style="font-weight:700;font-size:var(--step-3);line-height:1.1">Connect with your people</span></div>
+    <div class="type-row"><span class="meta">Wordmark</span><span class="wordmark-xl" style="font-size:var(--step-4)">Stray Dog <span class="accent">Media</span></span></div>
     <div class="type-row"><span class="meta">.slab</span><span class="hero-tag" style="margin:0"><span class="slab">Live and unleashed.</span></span></div>
-    <div class="type-row"><span class="meta">step-1 / lead</span><span style="font-size:var(--step-1);color:var(--text-muted)">Video &amp; livestream that get the Haut-Saint-Laurent noticed.</span></div>
+    <div class="type-row"><span class="meta">step-1 / lead</span><span class="lead">Video &amp; livestream that get the Haut-Saint-Laurent noticed.</span></div>
     <div class="type-row"><span class="meta">step-0 / body</span><span style="font-size:var(--step-0)">Body copy sits at a 1.62 line height with a 62-character measure for easy reading.</span></div>
-    <div class="type-row"><span class="meta">mono / eyebrow</span><span class="eyebrow">Capture · Create · Connect</span></div>
+    <div class="type-row"><span class="meta">Kicker</span><span class="eyebrow">Capture · Create · Connect</span></div>
+    <div class="type-row"><span class="meta">Kicker (date line)</span><span class="kicker">Nov 8, 2026 · Ormstown, QC</span></div>
   </div>
 </section>
 
 <section class="guide-section">
   <div class="container">
     <p class="eyebrow">04 — Space &amp; shape</p>
-    <h2 class="guide-h">Spacing scale</h2>
+    <h2 class="guide-h" style="margin-top:var(--space-xs)">Spacing scale</h2>
     <div class="space-demo">
       <div><div style="width:var(--space-2xs);height:var(--space-2xs)"></div><span>2xs</span></div>
       <div><div style="width:var(--space-xs);height:var(--space-xs)"></div><span>xs</span></div>
@@ -142,13 +178,11 @@
       <div><div style="width:var(--space-lg);height:var(--space-lg)"></div><span>lg</span></div>
       <div><div style="width:var(--space-xl);height:var(--space-xl)"></div><span>xl</span></div>
     </div>
-    <h3 style="font-size:var(--step-1);margin:var(--space-lg) 0 var(--space-sm)">Radius &amp; elevation</h3>
-    <p class="muted" style="font-size:var(--step--1);max-width:62ch;margin-bottom:var(--space-sm)">Radii run 1&nbsp;/&nbsp;2&nbsp;/&nbsp;3&nbsp;/&nbsp;4px — near-square. The pill radius survives for chips and toggles only. On black, depth comes from a red edge-glow (<code>--glow-red</code>), not soft grey shadow.</p>
+    <h3 class="guide-sub">Radius</h3>
+    <p class="muted guide-note">Two values. <code>--radius-media: 0</code> for photos, video, cards and panels — they run edge to edge. <code>--radius-ui: 8px</code> for buttons, chips, inputs and toggles. No glows, no coloured shadows; hairlines do the separating.</p>
     <div class="row">
-      <div style="width:6rem;height:4rem;background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-sm);box-shadow:var(--shadow-sm)"></div>
-      <div style="width:6rem;height:4rem;background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-md);box-shadow:var(--shadow-md)"></div>
-      <div style="width:6rem;height:4rem;background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-lg);box-shadow:var(--shadow-lg)"></div>
-      <div style="width:6rem;height:4rem;background:var(--grad-red);border-radius:var(--radius-md);box-shadow:var(--glow-red)"></div>
+      <div style="width:7rem;height:4.5rem;background:var(--surface-2);border:1px solid var(--border);border-radius:var(--radius-media);display:grid;place-items:center;font-weight:700;font-size:.8rem">media · 0</div>
+      <div style="width:7rem;height:4.5rem;background:var(--accent);color:var(--accent-contrast);border-radius:var(--radius-ui);display:grid;place-items:center;font-weight:700;font-size:.8rem">ui · 8px</div>
     </div>
   </div>
 </section>
@@ -156,19 +190,21 @@
 <section class="guide-section" id="components">
   <div class="container">
     <p class="eyebrow">05 — Components</p>
-    <h2 class="guide-h">Buttons</h2>
+    <h2 class="guide-h" style="margin-top:var(--space-xs)">Buttons</h2>
     <div class="row">
       <a class="btn btn-primary" href="#">Book a shoot</a>
       <a class="btn btn-solid" href="#">Our work</a>
       <a class="btn btn-ghost" href="#">Get in touch</a>
       <a class="btn btn-primary btn-sm" href="#">Small</a>
       <a class="btn btn-primary btn-lg" href="#">Large</a>
+      <a class="btn btn-yt" href="#">Subscribe on YouTube</a>
     </div>
+    <p class="muted guide-note" style="margin-top:var(--space-sm)">Primary is a blush fill with charcoal text. The YouTube button (<code>.btn-yt</code>) is the single exception: YouTube's own red.</p>
 
-    <h3 style="font-size:var(--step-2);margin:var(--space-lg) 0 var(--space-sm)">Chips</h3>
+    <h3 class="guide-sub">Chips</h3>
     <div class="row"><span class="chip">Videography</span><span class="chip">Livestream</span><span class="chip chip-accent">Featured</span></div>
 
-    <h3 style="font-size:var(--step-2);margin:var(--space-lg) 0 var(--space-sm)">Service cards</h3>
+    <h3 class="guide-sub">Service cards</h3>
     <div class="grid grid-3">
       <article class="card card-interactive">
         <p class="card-index">01</p>
@@ -186,19 +222,31 @@
         <p class="card-body">Festivals and gatherings captured with a local documentary eye.</p>
       </article>
     </div>
+
+    <h3 class="guide-sub">Reel card <code>.reel</code></h3>
+    <p class="muted guide-note">Footage edge to edge with the charcoal fade underneath the type. Category tag is a blush fill with charcoal text.</p>
+    <div class="reel-grid" style="max-width:34rem">
+      <div class="reel">
+        <img class="reel__media" src="/assets/portfolio/recap-2025.jpg" alt="">
+        <div class="reel__scrim"></div>
+        <span class="reel__badge">0:42</span>
+        <div class="reel__overlay"><span class="reel__cat">Event</span><span class="reel__title">Recap 2025</span></div>
+      </div>
+    </div>
   </div>
 </section>
 
 <section class="guide-section">
   <div class="container">
     <p class="eyebrow">06 — Signature elements</p>
-    <h2 class="guide-h">The three brand moves</h2>
-    <p class="muted" style="font-size:var(--step--1);max-width:62ch;margin-bottom:var(--space-md)">Everything above is the grammar. These three are the accent — pulled straight from the brand art, and the fastest way to make any new page read as SDM.</p>
+    <h2 class="guide-h" style="margin-top:var(--space-xs)">The three brand moves</h2>
+    <p class="muted guide-note" style="margin-bottom:var(--space-md)">Everything above is the grammar. These three are the accent — the fastest way to make any new page read as SDM.</p>
 
-    <h3 style="font-size:var(--step-1);margin-bottom:var(--space-sm)">1 · The slab <code>.slab</code></h3>
+    <h3 class="guide-sub" style="margin-top:0">1 · The slab <code>.slab</code></h3>
+    <p class="muted guide-note">A phrase on a blush block with charcoal type. Once per page, on the line that matters.</p>
     <p class="hero-tag" style="margin-bottom:var(--space-lg)"><span class="slab">Capture. Create. Connect.</span></p>
 
-    <h3 style="font-size:var(--step-1);margin-bottom:var(--space-sm)">2 · The spec row <code>.spec-row</code></h3>
+    <h3 class="guide-sub" style="margin-top:0">2 · The spec row <code>.spec-row</code></h3>
     <div class="spec-row" style="margin-bottom:var(--space-lg)">
       <div class="spec">
         <div class="spec-icon"><svg viewBox="0 0 24 24"><path d="M15 8v8a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2z"/><path d="m22 8-5 4 5 4V8z"/></svg></div>
@@ -218,30 +266,30 @@
       </div>
     </div>
 
-    <h3 style="font-size:var(--step-1);margin-bottom:var(--space-sm)">3 · The red band <code>.band-red</code></h3>
-    <p class="muted" style="font-size:var(--step--1);max-width:62ch;margin-bottom:var(--space-sm)">The bark. Once per page, at the closing CTA.</p>
+    <h3 class="guide-sub" style="margin-top:0">3 · The CTA band <code>.band-cta</code></h3>
+    <p class="muted guide-note" style="margin-bottom:var(--space-sm)">The closing call to action. A charcoal band in both themes, blush kicker, white headline. Once per page.</p>
   </div>
-  <div class="band-red">
+  <div class="band-cta">
     <div class="container band-inner">
       <div>
         <p class="eyebrow">Shall we start?</p>
         <h2 style="font-size:var(--step-3);margin-top:var(--space-2xs)">Ready to get seen?</h2>
       </div>
-      <a href="/contact.html" class="btn btn-ghost btn-lg">Get in touch</a>
+      <a href="/contact.html" class="btn btn-primary btn-lg">Get in touch</a>
     </div>
   </div>
 </section>
 
 <section class="guide-section">
   <div class="container">
-    <p class="eyebrow">07 — The record (v0.4)</p>
-    <h2 class="guide-h">Archive components</h2>
-    <p class="muted" style="font-size:var(--step--1);max-width:62ch;margin-bottom:var(--space-lg)">
-      Added when the site was repositioned from a services brochure to the front door of an
+    <p class="eyebrow">07 — The record</p>
+    <h2 class="guide-h" style="margin-top:var(--space-xs)">Archive components</h2>
+    <p class="muted guide-note" style="margin-bottom:var(--space-lg)">
+      Built when the site was repositioned from a services brochure to the front door of an
       ongoing video archive. These carry the "authority, not availability" idea.</p>
 
-    <h3 style="font-size:var(--step-1);margin-bottom:var(--space-sm)">Stat strip <code>.stat-strip</code></h3>
-    <p class="muted" style="font-size:var(--step--1);max-width:62ch;margin-bottom:var(--space-sm)">
+    <h3 class="guide-sub" style="margin-top:0">Stat strip <code>.stat-strip</code></h3>
+    <p class="muted guide-note">
       Count-up on scroll via <code>data-count</code>, tabular numerals so the layout doesn't
       jitter while digits tick. <b>Sample values below — not live on the homepage until Stray
       supplies real figures.</b></p>
@@ -252,25 +300,35 @@
       <div><p class="stat-num" data-count="100" data-suffix="%">100%</p><p class="stat-label">Sample — free to watch</p></div>
     </div>
 
-    <h3 style="font-size:var(--step-1);margin-bottom:var(--space-sm)">Channel card <code>.yt-card</code></h3>
-    <p class="muted" style="font-size:var(--step--1);max-width:62ch;margin-bottom:var(--space-sm)">
+    <h3 class="guide-sub" style="margin-top:0">Channel card <code>.yt-card</code> &amp; categories <code>.cat</code></h3>
+    <p class="muted guide-note">
       A facade: thumbnail and play button only. The real YouTube player is injected on click,
       so the page stays fast and sets no YouTube cookies for visitors who never press play.
-      Populated from <code>assets/data/latest-videos.json</code>, refreshed daily by
-      <code>.github/workflows/youtube-latest.yml</code>.</p>
+      The date line is a kicker (Bold, uppercase, blush). Populated from <code>assets/data/latest-videos.json</code>,
+      refreshed daily by <code>.github/workflows/youtube-latest.yml</code>.</p>
     <div class="cat-grid" style="margin-bottom:var(--space-lg)">
       <a class="cat" href="#"><span class="cat__name">Rodéo</span><span class="cat__count">↗</span></a>
       <a class="cat" href="#"><span class="cat__name">Derby</span><span class="cat__count">↗</span></a>
       <a class="cat" href="#"><span class="cat__name">Défilés</span><span class="cat__count">↗</span></a>
     </div>
-    <p class="muted" style="font-size:var(--step--1);margin-bottom:var(--space-lg)">
-      ↑ <code>.cat</code> — archive category rows.</p>
 
-    <h3 style="font-size:var(--step-1);margin-bottom:var(--space-sm)">Invite steps <code>.invite-steps</code></h3>
+    <h3 class="guide-sub" style="margin-top:0">Invite steps <code>.invite-steps</code></h3>
     <div class="invite-steps">
       <div class="step"><h3>Tell us what and when</h3><p>Deliberately short. The point is that asking feels like no work.</p></div>
       <div class="step"><h3>We scout the ground</h3><p>Angles, sound, power, connection.</p></div>
       <div class="step"><h3>It lives online</h3><p>Free to watch and share.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="guide-section">
+  <div class="container">
+    <p class="eyebrow">08 — Logo</p>
+    <h2 class="guide-h" style="margin-top:var(--space-xs)">The lockup</h2>
+    <p class="muted guide-note">The camera-and-paw icon with the STRAY DOG MEDIA wordmark, cut from the brand art. Two exports in <code>assets/brand/</code>: <code>logo-sdm-lockup.png</code> (white and blush, for charcoal) and <code>logo-sdm-lockup-ink.png</code> (charcoal, for white). CSS swaps them with the theme. The mascot (<code>mascot-dog.png</code>) is for banners, intros and outros — not the site hero.</p>
+    <div class="row" style="gap:0">
+      <div class="stage" style="padding:var(--space-lg)"><img src="/assets/brand/logo-sdm-lockup.png" width="764" height="182" alt="" style="height:56px;width:auto"></div>
+      <div style="padding:var(--space-lg);background:var(--sdm-paper)"><img src="/assets/brand/logo-sdm-lockup-ink.png" width="764" height="182" alt="" style="height:56px;width:auto"></div>
     </div>
   </div>
 </section>
@@ -284,8 +342,11 @@
 
 <footer>
   <div class="container footer-row">
-    <span class="footer-logo"><img src="/assets/brand/logo-camera-paw-192.png" alt="">Stray Dog Media</span>
-    <span class="muted" style="font-family:var(--font-mono);font-size:0.75rem">Design system v0.4 · Refined but dangerous</span>
+    <a class="footer-logo" href="/index.html">
+      <img class="logo-for-dark" src="/assets/brand/logo-sdm-lockup.png" width="764" height="182" alt="Stray Dog Media">
+      <img class="logo-for-light" src="/assets/brand/logo-sdm-lockup-ink.png" width="764" height="182" alt="">
+    </a>
+    <span class="muted" style="font-weight:700;font-size:0.78rem">Design system v0.5 · Light fade</span>
   </div>
 </footer>
 
