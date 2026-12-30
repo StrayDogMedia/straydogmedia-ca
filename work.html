@@ -11,7 +11,9 @@
     data-desc-fr="Réalisations vidéo et diffusions en direct de Stray Dog Media dans le Haut-Saint-Laurent : Foire d'Ormstown, rodéo, demolition derby, promos et événements."
     data-desc-en="Video work and livestreams by Stray Dog Media in the Haut-Saint-Laurent: Ormstown Fair, rodeo, demolition derby, promos and events."
     content="Réalisations vidéo et diffusions en direct de Stray Dog Media dans le Haut-Saint-Laurent : Foire d'Ormstown, rodéo, demolition derby, promos et événements.">
-  <link rel="icon" href="/assets/brand/favicon-32.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="/assets/brand/icon-camera-32.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="/assets/brand/icon-camera-192.png">
+  <link rel="apple-touch-icon" href="/assets/brand/icon-camera-touch-180.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@300;400;700;800&display=swap" rel="stylesheet">
@@ -19,7 +21,7 @@
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
   <link rel="stylesheet" href="/assets/css/tokens.css">
   <link rel="stylesheet" href="/assets/css/base.css">
-  <link rel="stylesheet" href="/assets/css/components.css">
+  <link rel="stylesheet" href="/assets/css/components.css?v=player1">
 </head>
 <body>
 
@@ -69,7 +71,9 @@
   Two card types:
    1) Local preview + full video: <a class="reel" data-preview="/assets/portfolio/SLUG.mp4"
       href="https://youtu.be/ID" target="_blank" rel="noopener"> ... plays preview on
-      hover/tap, opens YouTube on click.
+      hover, opens the full video in the on-page player on click/tap (main.js).
+      The YouTube href is the fallback for no-JS and "open in new tab". Cards without
+      a YouTube href play their local clip in the same player.
    2) YouTube-only: same <a> without data-preview or <video>; poster is the YT thumbnail.
   Inside .reel__overlay, .reel__full is a SPAN (not a link) — the whole card is the link,
   so nesting an <a> would be invalid.
@@ -99,24 +103,24 @@
         <img class="reel__media" src="/assets/portfolio/tractor-pull-2026.jpg" alt="Truck and tractor pull at night, Huntingdon Fair 2026" loading="lazy">
         <video class="reel__vid" muted loop playsinline preload="none" poster="/assets/portfolio/tractor-pull-2026.jpg"></video>
         <div class="reel__scrim"></div>
-        <span class="reel__badge">YouTube ↗</span>
+        <span class="reel__badge" data-fr="Vidéo" data-en="Video">Vidéo</span>
         <div class="reel__play"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></div>
         <div class="reel__overlay">
           <span class="reel__cat" data-fr="Événement" data-en="Event">Événement</span>
           <span class="reel__title" data-fr="Tire de camions et tracteurs · Foire de Huntingdon 2026" data-en="Truck &amp; Tractor Pull · Huntingdon Fair 2026">Tire de camions et tracteurs · Foire de Huntingdon 2026</span>
-          <span class="reel__full" data-fr="Regarder sur YouTube ↗" data-en="Watch on YouTube ↗">Regarder sur YouTube ↗</span>
+          <span class="reel__full" data-fr="Regarder la vidéo" data-en="Watch the video">Regarder la vidéo</span>
         </div>
       </a>
       <a class="reel gs-reveal" data-preview="/assets/portfolio/rodeo-teaser.mp4" href="https://youtu.be/yJEQ0cSoIE0" target="_blank" rel="noopener">
         <img class="reel__media" src="/assets/portfolio/rodeo-teaser.jpg" alt="Ormstown Pro Rodeo" loading="lazy">
         <video class="reel__vid" muted loop playsinline preload="none" poster="/assets/portfolio/rodeo-teaser.jpg"></video>
         <div class="reel__scrim"></div>
-        <span class="reel__badge">YouTube ↗</span>
+        <span class="reel__badge" data-fr="Vidéo" data-en="Video">Vidéo</span>
         <div class="reel__play"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></div>
         <div class="reel__overlay">
           <span class="reel__cat" data-fr="Événement" data-en="Event">Événement</span>
           <span class="reel__title" data-fr="Rodéo Pro d'Ormstown" data-en="Ormstown Pro Rodeo">Rodéo Pro d'Ormstown</span>
-          <span class="reel__full" data-fr="Regarder sur YouTube ↗" data-en="Watch on YouTube ↗">Regarder sur YouTube ↗</span>
+          <span class="reel__full" data-fr="Regarder la vidéo" data-en="Watch the video">Regarder la vidéo</span>
         </div>
       </a>
       <a class="reel gs-reveal" data-preview="/assets/portfolio/huntingdon-mini-demo-2026.mp4" href="#work">
@@ -134,12 +138,12 @@
         <img class="reel__media" src="/assets/portfolio/rodeo-finals-2025.jpg" alt="Cowboys lined up on horseback at the Rodeo Finals" loading="lazy">
         <video class="reel__vid" muted loop playsinline preload="none" poster="/assets/portfolio/rodeo-finals-2025.jpg"></video>
         <div class="reel__scrim"></div>
-        <span class="reel__badge">YouTube ↗</span>
+        <span class="reel__badge" data-fr="Vidéo" data-en="Video">Vidéo</span>
         <div class="reel__play"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></div>
         <div class="reel__overlay">
           <span class="reel__cat" data-fr="Événement" data-en="Event">Événement</span>
           <span class="reel__title" data-fr="Finales du rodéo 2025 · jour 3" data-en="Rodeo Finals 2025 · Day 3">Finales du rodéo 2025 · jour 3</span>
-          <span class="reel__full" data-fr="Regarder sur YouTube ↗" data-en="Watch on YouTube ↗">Regarder sur YouTube ↗</span>
+          <span class="reel__full" data-fr="Regarder la vidéo" data-en="Watch the video">Regarder la vidéo</span>
         </div>
       </a>
       <a class="reel gs-reveal" data-preview="/assets/portfolio/ormstown-fair-parade-2025.mp4" href="#work">
@@ -167,23 +171,23 @@
       <a class="reel gs-reveal" href="https://youtu.be/lSh_5RM5y8Q" target="_blank" rel="noopener">
         <img class="reel__media" src="/assets/portfolio/bull-riding.jpg" alt="Bull Riding Highlights — Ormstown Pro Rodeo" loading="lazy">
         <div class="reel__scrim"></div>
-        <span class="reel__badge">YouTube ↗</span>
+        <span class="reel__badge" data-fr="Vidéo" data-en="Video">Vidéo</span>
         <div class="reel__play"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></div>
         <div class="reel__overlay">
           <span class="reel__cat" data-fr="Événement" data-en="Event">Événement</span>
           <span class="reel__title" data-fr="Taureaux — faits saillants" data-en="Bull Riding Highlights">Taureaux — faits saillants</span>
-          <span class="reel__full" data-fr="Regarder sur YouTube ↗" data-en="Watch on YouTube ↗">Regarder sur YouTube ↗</span>
+          <span class="reel__full" data-fr="Regarder la vidéo" data-en="Watch the video">Regarder la vidéo</span>
         </div>
       </a>
       <a class="reel gs-reveal" href="https://youtu.be/pqJ2wZaPIRc" target="_blank" rel="noopener">
         <img class="reel__media" src="/assets/portfolio/flat-track-2025.jpg" alt="Flat track racing 2025" loading="lazy">
         <div class="reel__scrim"></div>
-        <span class="reel__badge">YouTube ↗</span>
+        <span class="reel__badge" data-fr="Vidéo" data-en="Video">Vidéo</span>
         <div class="reel__play"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></div>
         <div class="reel__overlay">
           <span class="reel__cat" data-fr="Événement" data-en="Event">Événement</span>
           <span class="reel__title" data-fr="Course sur piste 2025" data-en="Flat Track Racing 2025">Course sur piste 2025</span>
-          <span class="reel__full" data-fr="Regarder sur YouTube ↗" data-en="Watch on YouTube ↗">Regarder sur YouTube ↗</span>
+          <span class="reel__full" data-fr="Regarder la vidéo" data-en="Watch the video">Regarder la vidéo</span>
         </div>
       </a>
       <a class="reel gs-reveal" data-preview="/assets/portfolio/lba-golf-2025.mp4" href="#work">
@@ -208,24 +212,24 @@
         <img class="reel__media" src="/assets/portfolio/rudolph-run-2025.jpg" alt="Course Rudolph Run/Walk in Ormstown" loading="lazy">
         <video class="reel__vid" muted loop playsinline preload="none" poster="/assets/portfolio/rudolph-run-2025.jpg"></video>
         <div class="reel__scrim"></div>
-        <span class="reel__badge">YouTube ↗</span>
+        <span class="reel__badge" data-fr="Vidéo" data-en="Video">Vidéo</span>
         <div class="reel__play"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></div>
         <div class="reel__overlay">
           <span class="reel__cat" data-fr="Communauté" data-en="Community">Communauté</span>
           <span class="reel__title" data-fr="Course Rudolph · Ormstown" data-en="Rudolph Run · Ormstown">Course Rudolph · Ormstown</span>
-          <span class="reel__full" data-fr="Regarder sur YouTube ↗" data-en="Watch on YouTube ↗">Regarder sur YouTube ↗</span>
+          <span class="reel__full" data-fr="Regarder la vidéo" data-en="Watch the video">Regarder la vidéo</span>
         </div>
       </a>
       <a class="reel gs-reveal" data-preview="/assets/portfolio/la-grande-marche-2025.mp4" href="https://youtu.be/Azl3G25xECk" target="_blank" rel="noopener">
         <img class="reel__media" src="/assets/portfolio/la-grande-marche-2025.jpg" alt="La Grande Marche Ormstown" loading="lazy">
         <video class="reel__vid" muted loop playsinline preload="none" poster="/assets/portfolio/la-grande-marche-2025.jpg"></video>
         <div class="reel__scrim"></div>
-        <span class="reel__badge">YouTube ↗</span>
+        <span class="reel__badge" data-fr="Vidéo" data-en="Video">Vidéo</span>
         <div class="reel__play"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></div>
         <div class="reel__overlay">
           <span class="reel__cat" data-fr="Communauté" data-en="Community">Communauté</span>
           <span class="reel__title" data-fr="La Grande Marche · Ormstown" data-en="La Grande Marche · Ormstown">La Grande Marche · Ormstown</span>
-          <span class="reel__full" data-fr="Regarder sur YouTube ↗" data-en="Watch on YouTube ↗">Regarder sur YouTube ↗</span>
+          <span class="reel__full" data-fr="Regarder la vidéo" data-en="Watch the video">Regarder la vidéo</span>
         </div>
       </a>
       <a class="reel gs-reveal" data-preview="/assets/portfolio/saracens-braids-bruises.mp4" href="#work">
@@ -273,24 +277,24 @@
         <img class="reel__media" src="/assets/portfolio/tuffer-2026.jpg" alt="Chris McAdam of Tuffer towing at the demolition derby" loading="lazy">
         <video class="reel__vid" muted loop playsinline preload="none" poster="/assets/portfolio/tuffer-2026.jpg"></video>
         <div class="reel__scrim"></div>
-        <span class="reel__badge">YouTube ↗</span>
+        <span class="reel__badge" data-fr="Vidéo" data-en="Video">Vidéo</span>
         <div class="reel__play"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></div>
         <div class="reel__overlay">
           <span class="reel__cat" data-fr="Portrait" data-en="Portrait">Portrait</span>
           <span class="reel__title" data-fr="Chris McAdam · Tuffer" data-en="Chris McAdam · Tuffer">Chris McAdam · Tuffer</span>
-          <span class="reel__full" data-fr="Regarder sur YouTube ↗" data-en="Watch on YouTube ↗">Regarder sur YouTube ↗</span>
+          <span class="reel__full" data-fr="Regarder la vidéo" data-en="Watch the video">Regarder la vidéo</span>
         </div>
       </a>
       <a class="reel gs-reveal reel--tall" data-preview="/assets/portfolio/derby-reel-2026.mp4" href="https://www.youtube.com/shorts/S869tU1DKCA" target="_blank" rel="noopener">
         <img class="reel__media" src="/assets/portfolio/derby-reel-2026.jpg" alt="Demolition derby cars colliding in the mud" loading="lazy">
         <video class="reel__vid" muted loop playsinline preload="none" poster="/assets/portfolio/derby-reel-2026.jpg"></video>
         <div class="reel__scrim"></div>
-        <span class="reel__badge">YouTube ↗</span>
+        <span class="reel__badge" data-fr="Vidéo" data-en="Video">Vidéo</span>
         <div class="reel__play"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></div>
         <div class="reel__overlay">
           <span class="reel__cat" data-fr="Événement" data-en="Event">Événement</span>
           <span class="reel__title" data-fr="Derby de démolition 2026 · 4 cyl. stock" data-en="Demolition Derby 2026 · 4-cyl stock">Derby de démolition 2026 · 4 cyl. stock</span>
-          <span class="reel__full" data-fr="Regarder sur YouTube ↗" data-en="Watch on YouTube ↗">Regarder sur YouTube ↗</span>
+          <span class="reel__full" data-fr="Regarder la vidéo" data-en="Watch the video">Regarder la vidéo</span>
         </div>
       </a>
       <a class="reel gs-reveal reel--tall" data-preview="/assets/portfolio/demoshort-2026.mp4" href="#work">
@@ -306,7 +310,7 @@
       </a>
       </div>
     </div>
-    <p class="muted gs-reveal" style="margin-top:var(--space-md);font-size:var(--step--1)" data-fr="Survolez (ou touchez) pour un aperçu; cliquez pour la version complète sur YouTube ↗." data-en="Hover (or tap) for a preview; click for the full video on YouTube ↗.">Survolez (ou touchez) pour un aperçu; cliquez pour la version complète sur YouTube ↗.</p>
+    <p class="muted gs-reveal" style="margin-top:var(--space-md);font-size:var(--step--1)" data-fr="Survolez pour un aperçu; cliquez (ou touchez) pour regarder ici même." data-en="Hover for a preview; click (or tap) to watch right here.">Survolez pour un aperçu; cliquez (ou touchez) pour regarder ici même.</p>
   </div>
 </section>
 
@@ -341,6 +345,6 @@
   </div>
 </footer>
 
-<script src="/assets/js/main.js" defer></script>
+<script src="/assets/js/main.js?v=player1" defer></script>
 </body>
 </html>

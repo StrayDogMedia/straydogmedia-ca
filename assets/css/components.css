@@ -399,6 +399,27 @@ footer a:hover { color: var(--text); text-decoration: underline; text-decoration
 .reel.is-playing .reel__play { opacity: 0; transform: translate(-50%,-50%) scale(0.6); }
 .reel__play svg { width: 1.3rem; height: 1.3rem; fill: currentColor; margin-left: 2px; }
 
+/* ---- On-page player ----------------------------------------
+   Opens over the page when a .reel card is clicked. Sized so the
+   whole video fits the window, landscape or vertical. */
+.player {
+  width: min(94vw, 72rem, calc((100dvh - 6rem) * 16 / 9)); max-width: none; max-height: none;
+  margin: auto; padding: 0; border: 0; background: none; color: var(--sdm-paper); overflow: visible;
+}
+.player--tall { width: min(94vw, calc((100dvh - 6rem) * 9 / 16)); }
+.player::backdrop { background: rgb(0 0 0 / 0.86); }
+html:has(.player[open]) { overflow: hidden; }
+.player__bar { display: flex; align-items: center; justify-content: space-between; gap: var(--space-sm); padding-bottom: var(--space-2xs); }
+.player__title { margin: 0; font-weight: var(--weight-bold); font-size: var(--step-0); line-height: 1.2; color: var(--sdm-paper); }
+.player__close {
+  flex: none; width: 2.75rem; height: 2.75rem; display: grid; place-items: center; cursor: pointer;
+  border: 0; border-radius: var(--radius-ui); background: var(--sdm-blush); color: var(--sdm-charcoal);
+  font-size: 1.6rem; line-height: 1;
+}
+.player__frame { aspect-ratio: 16 / 9; background: #000; }
+.player--tall .player__frame { aspect-ratio: 9 / 16; }
+.player__frame iframe, .player__frame video { display: block; width: 100%; height: 100%; border: 0; object-fit: contain; }
+
 /* ---- Style-guide-only helpers ---------------------------- */
 .swatch { border-radius: var(--radius-media); border: 1px solid var(--border); overflow: hidden; }
 .swatch-chip { height: 5.5rem; }

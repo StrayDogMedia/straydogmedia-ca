@@ -15,7 +15,9 @@
   <meta property="og:description" content="The video record of the Haut-Saint-Laurent. Rodeos, derbies, parades, tournaments and assemblies — all of it online, free.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://straydogmedia.ca">
-  <link rel="icon" href="/assets/brand/favicon-32.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="/assets/brand/icon-camera-32.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="/assets/brand/icon-camera-192.png">
+  <link rel="apple-touch-icon" href="/assets/brand/icon-camera-touch-180.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@300;400;700;800&display=swap" rel="stylesheet">
@@ -23,7 +25,7 @@
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
   <link rel="stylesheet" href="/assets/css/tokens.css">
   <link rel="stylesheet" href="/assets/css/base.css">
-  <link rel="stylesheet" href="/assets/css/components.css">
+  <link rel="stylesheet" href="/assets/css/components.css?v=player1">
 </head>
 <body>
 
@@ -174,12 +176,12 @@
         <img class="reel__media" src="/assets/portfolio/tractor-pull-2026.jpg" alt="Truck and tractor pull at night, Huntingdon Fair 2026" loading="lazy">
         <video class="reel__vid" muted loop playsinline preload="none" poster="/assets/portfolio/tractor-pull-2026.jpg"></video>
         <div class="reel__scrim"></div>
-        <span class="reel__badge">YouTube ↗</span>
+        <span class="reel__badge" data-fr="Vidéo" data-en="Video">Vidéo</span>
         <div class="reel__play"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></div>
         <div class="reel__overlay">
           <span class="reel__cat" data-fr="Événement" data-en="Event">Événement</span>
           <span class="reel__title" data-fr="Tire de camions et tracteurs · Foire de Huntingdon 2026" data-en="Truck &amp; Tractor Pull · Huntingdon Fair 2026">Tire de camions et tracteurs · Foire de Huntingdon 2026</span>
-          <span class="reel__full" data-fr="Regarder sur YouTube ↗" data-en="Watch on YouTube ↗">Regarder sur YouTube ↗</span>
+          <span class="reel__full" data-fr="Regarder la vidéo" data-en="Watch the video">Regarder la vidéo</span>
         </div>
       </a>
       <a class="reel gs-reveal" data-preview="/assets/portfolio/huntingdon-mini-demo-2026.mp4" href="/work.html">
@@ -197,12 +199,12 @@
         <img class="reel__media" src="/assets/portfolio/rodeo-finals-2025.jpg" alt="Cowboys lined up on horseback at the Rodeo Finals" loading="lazy">
         <video class="reel__vid" muted loop playsinline preload="none" poster="/assets/portfolio/rodeo-finals-2025.jpg"></video>
         <div class="reel__scrim"></div>
-        <span class="reel__badge">YouTube ↗</span>
+        <span class="reel__badge" data-fr="Vidéo" data-en="Video">Vidéo</span>
         <div class="reel__play"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></div>
         <div class="reel__overlay">
           <span class="reel__cat" data-fr="Événement" data-en="Event">Événement</span>
           <span class="reel__title" data-fr="Finales du rodéo 2025 · jour 3" data-en="Rodeo Finals 2025 · Day 3">Finales du rodéo 2025 · jour 3</span>
-          <span class="reel__full" data-fr="Regarder sur YouTube ↗" data-en="Watch on YouTube ↗">Regarder sur YouTube ↗</span>
+          <span class="reel__full" data-fr="Regarder la vidéo" data-en="Watch the video">Regarder la vidéo</span>
         </div>
       </a>
     </div>
@@ -307,6 +309,6 @@
   </div>
 </footer>
 
-<script src="/assets/js/main.js" defer></script>
+<script src="/assets/js/main.js?v=player1" defer></script>
 </body>
 </html>

@@ -140,12 +140,13 @@ if (form) {
   });
 }
 
-/* --- Portfolio reels: preview on hover (desktop) / tap (touch) --- */
+/* --- Portfolio reels: preview on hover (desktop) --- */
 (function () {
   var reels = document.querySelectorAll('.reel[data-preview]');
   if (!reels.length) return;
   var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   var touch = ('ontouchstart' in window) || navigator.maxTouchPoints > 0;
+  if (reduce || touch) return; // posters only; a tap opens the player below
 
   reels.forEach(function (reel) {
     var vid = reel.querySelector('.reel__vid');
@@ -159,24 +160,84 @@ if (form) {
     function play() { ensureSrc(); reel.classList.add('is-playing'); var p = vid.play(); if (p && p.catch) p.catch(function(){}); }
     function stop() { reel.classList.remove('is-playing'); vid.pause(); try { vid.currentTime = 0; } catch (e) {} }
 
-    if (reduce) return; // honor reduced motion: posters only
-
-    if (touch) {
-      // Tap toggles preview; only one plays at a time.
-      reel.addEventListener('click', function (e) {
-        // Cards that link out (YouTube) should just follow the link on tap.
-        var href = reel.getAttribute('href') || '';
-        if (href && href.charAt(0) !== '#') return;
-        e.preventDefault();
-        if (reel.classList.contains('is-playing')) { stop(); return; }
-        reels.forEach(function (r) { if (r !== reel) { r.classList.remove('is-playing'); var v = r.querySelector('.reel__vid'); if (v) v.pause(); } });
-        play();
-      });
-    } else {
-      reel.addEventListener('mouseenter', play);
-      reel.addEventListener('mouseleave', stop);
-    }
+    reel.addEventListener('mouseenter', play);
+    reel.addEventListener('mouseleave', stop);
+    reel.addEventListener('click', stop); // the player takes over
   });
+})();
+
+/* --- On-page player ------------------------------------------
+   Clicking a .reel card opens its video over the page instead of
+   sending people to YouTube. Cards with a YouTube link get the
+   YouTube player (injected on click only: no cookies before that);
+   cards without one play their local clip.
+   The Back button closes the player, so a phone's back gesture
+   doesn't leave the site. */
+(function () {
+  var reels = document.querySelectorAll('a.reel');
+  if (!reels.length || !window.HTMLDialogElement || !HTMLDialogElement.prototype.showModal) return;
+
+  var dlg = document.createElement('dialog');
+  dlg.className = 'player';
+  dlg.innerHTML =
+    '<div class="player__bar"><p class="player__title"></p>' +
+    '<button type="button" class="player__close">&times;</button></div>' +
+    '<div class="player__frame"></div>';
+  document.body.appendChild(dlg);
+  var frame = dlg.querySelector('.player__frame');
+  var titleEl = dlg.querySelector('.player__title');
+  var closeBtn = dlg.querySelector('.player__close');
+
+  function youtubeId(href) {
+    var m = /(?:youtu\.be\/|youtube\.com\/(?:shorts\/|embed\/|watch\?v=))([\w-]{11})/.exec(href || '');
+    return m ? m[1] : null;
+  }
+
+  function open(reel) {
+    var id = youtubeId(reel.getAttribute('href'));
+    var clip = reel.getAttribute('data-preview');
+    if (!id && !clip) return false;
+    var t = reel.querySelector('.reel__title');
+    var title = t ? t.textContent : 'Stray Dog Media';
+    var el;
+    if (id) {
+      el = document.createElement('iframe');
+      el.src = 'https://www.youtube-nocookie.com/embed/' + id + '?autoplay=1&rel=0&playsinline=1';
+      el.allow = 'accelerometer; autoplay; encrypted-media; picture-in-picture; fullscreen';
+      el.allowFullscreen = true;
+      el.referrerPolicy = 'strict-origin-when-cross-origin';
+      el.title = title;
+    } else {
+      el = document.createElement('video');
+      el.muted = el.loop = el.controls = el.autoplay = true; // the clips are silent
+      el.setAttribute('playsinline', '');
+      el.setAttribute('aria-label', title);
+      el.src = clip;
+    }
+    frame.replaceChildren(el);
+    titleEl.textContent = title;
+    closeBtn.setAttribute('aria-label', lang === 'fr' ? 'Fermer' : 'Close');
+    dlg.setAttribute('aria-label', title);
+    dlg.classList.toggle('player--tall', reel.classList.contains('reel--tall'));
+    dlg.showModal();
+    history.pushState({ sdmPlayer: true }, '');
+    return true;
+  }
+
+  reels.forEach(function (reel) {
+    reel.addEventListener('click', function (e) {
+      if (e.metaKey || e.ctrlKey || e.shiftKey || e.button !== 0) return; // let "open in new tab" work
+      if (open(reel)) e.preventDefault();
+    });
+  });
+
+  closeBtn.addEventListener('click', function () { dlg.close(); });
+  dlg.addEventListener('click', function (e) { if (e.target === dlg) dlg.close(); }); // backdrop
+  dlg.addEventListener('close', function () {
+    frame.replaceChildren(); // stops the sound
+    if (history.state && history.state.sdmPlayer) history.back();
+  });
+  window.addEventListener('popstate', function () { if (dlg.open) dlg.close(); });
 })();
 
 /* Apply stored/default language once (script is deferred). */
