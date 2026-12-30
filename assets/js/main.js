@@ -276,7 +276,12 @@ applyLang(lang);
   fetch('/assets/data/latest-videos.json', { cache: 'no-cache' })
     .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
     .then(function (data) {
-      var vids = (data && data.videos) || [];
+      // Skip untitled streams: YouTube names them "STRAY is live!" and they only
+      // carry the channel avatar. (fetch_youtube.py filters them too; this keeps
+      // the grid clean until the daily job next rewrites the JSON.)
+      var vids = ((data && data.videos) || []).filter(function (v) {
+        return !/^\s*stray is live!?\s*$/i.test(v.title || '');
+      });
       if (!vids.length) throw new Error('empty feed');
       grid.removeAttribute('data-loading');
       grid.innerHTML = '';

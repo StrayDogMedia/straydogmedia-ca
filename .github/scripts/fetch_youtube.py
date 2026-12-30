@@ -12,6 +12,7 @@ site's fallback only kicks in when the file is missing entirely.
 import json
 import os
 import pathlib
+import re
 import sys
 import urllib.request
 import xml.etree.ElementTree as ET
@@ -19,6 +20,11 @@ import xml.etree.ElementTree as ET
 FEED = "https://www.youtube.com/feeds/videos.xml?channel_id={}"
 OUT = pathlib.Path(__file__).resolve().parents[2] / "assets" / "data" / "latest-videos.json"
 MAX_VIDEOS = 8
+
+# YouTube's auto-generated title for a stream that was never given one. Those
+# entries have no thumbnail worth showing (just the channel avatar), so they
+# are skipped; the real streams keep their own titles and are unaffected.
+PLACEHOLDER_TITLE = re.compile(r"^\s*stray is live!?\s*$", re.IGNORECASE)
 
 NS = {
     "atom": "http://www.w3.org/2005/Atom",
@@ -44,6 +50,8 @@ def parse(xml_bytes):
         title = entry.findtext("atom:title", namespaces=NS)
         published = entry.findtext("atom:published", namespaces=NS)
         if not vid or not title:
+            continue
+        if PLACEHOLDER_TITLE.match(title):
             continue
         group = entry.find("media:group", NS)
         desc = group.findtext("media:description", namespaces=NS) if group is not None else ""
