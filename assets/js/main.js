@@ -71,8 +71,8 @@ if (mobileBtn && mobileMenu) {
   });
 }
 
-/* --- Smooth scroll for on-page anchors --- */
-document.querySelectorAll('a[href^="#"]').forEach(a => {
+/* --- Smooth scroll for on-page anchors (.reel cards open the player instead) --- */
+document.querySelectorAll('a[href^="#"]:not(.reel)').forEach(a => {
   a.addEventListener('click', e => {
     const href = a.getAttribute('href');
     if (href === '#' || href.length < 2) return;
