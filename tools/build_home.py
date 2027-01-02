@@ -55,6 +55,14 @@ HERO = dict(
            "Based in Ormstown. Serving the Haut-Saint-Laurent and beyond."),
 )
 
+STATS = [
+    dict(n=1151079, plus=False, fr="vues organiques du contenu", en="organic content views"),
+    dict(n=284724, plus=False, fr="personnes ayant vu le contenu", en="viewers"),
+    dict(n=4800, plus=True, fr="heures de visionnement", en="hours watched"),
+    dict(n=13882, plus=False, fr="interactions avec le contenu", en="content interactions"),
+    dict(n=100, plus=False, pct=True, fr="de vues organiques", en="organic views"),
+]
+
 PROOF = [
     ("Basé à Ormstown", "Based in Ormstown"),
     ("Bilingue · français et anglais", "Bilingual · French and English"),
@@ -94,8 +102,8 @@ BENEFITS = [
      "Donnez aux gens une raison d’inscrire votre événement à leur calendrier. Films de faits saillants, reels promotionnels et réactions de la foule font vivre l’expérience avant même la mise en vente des billets.",
      "Give people a reason to put your event on their calendar. Highlight films, promo reels and crowd reactions bring the experience to life before tickets go on sale."),
     ("Plus de visibilité pour vos commanditaires", "More exposure for your sponsors",
-     "Prolongez la visibilité des commanditaires au-delà du site avec des vidéos à leur image, des entrevues et du contenu qu’ils peuvent partager sur leurs propres réseaux.",
-     "Extend sponsor visibility beyond the grounds with branded videos, interviews and content sponsors can share on their own channels."),
+     "Prolongez la visibilité des commanditaires au-delà du site avec des vidéos à leur image, des entrevues et du contenu qu’ils peuvent partager sur leurs propres réseaux. Si le forfait comprend une diffusion sur la page Facebook de Stray Dog Media, votre événement rejoint aussi son public régional.",
+     "Extend sponsor visibility beyond the grounds with branded videos, interviews and content sponsors can share on their own channels. If the package includes publication on Stray Dog Media’s Facebook Page, your event also reaches its established regional audience."),
     ("Au-delà des clôtures", "Reach beyond the gates",
      "La webdiffusion amène l’action à ceux qui ne peuvent pas être là : familles, anciens résidents et fans, où qu’ils soient.",
      "Livestreaming brings the action to people who can’t be there: families, former residents and fans, wherever they are."),
@@ -177,6 +185,14 @@ def build():
                  ("#a-propos", "À propos", "About"), ("#faq", "FAQ", "FAQ")]
     nav = "".join(f'<a href="{h}" data-fr="{esc(fr)}" data-en="{esc(en)}">{fr}</a>' for h, fr, en in nav_links)
 
+    def fmt_fr(n):
+        return f"{n:,}".replace(",", "\u202f")
+    def stat(x):
+        num = f"{x['n']} %" if x.get("pct") else fmt_fr(x["n"]) + ("+" if x["plus"] else "")
+        num = num.replace(" %", "\u00a0%")
+        attrs = f'data-count="{x["n"]}"' + (' data-plus="1"' if x["plus"] else "") + (' data-pct="1"' if x.get("pct") else "")
+        return f'''<li class="stat"><span class="stat__num" {attrs}>{num}</span>{t(x["fr"], x["en"], "span", "stat__label")}</li>'''
+    stats = "".join(stat(x) for x in STATS)
     proof = "".join(t(fr, en, "li") for fr, en in PROOF)
     covered = "".join(t(fr, en, "li") for fr, en in COVERED)
 
@@ -392,6 +408,18 @@ def build():
        alt="Stray, la mascotte de Stray Dog Media, un Staffy avec une caméra au cou"
        data-alt-fr="Stray, la mascotte de Stray Dog Media, un Staffy avec une caméra au cou"
        data-alt-en="Stray, the Stray Dog Media mascot, a Staffy with a film camera around his neck">
+</section>
+
+<section class="stats" id="chiffres" aria-labelledby="stats-title">
+  <div class="wrap">
+    {t("STRAY DOG MEDIA SUR FACEBOOK EN 2026", "STRAY DOG MEDIA ON FACEBOOK IN 2026", "p", "kicker")}
+    <h2 id="stats-title" data-fr="{esc("Plus de 1,15 million de vues, toutes organiques.")}" data-en="{esc("More than 1.15 million views. Every one organic.")}">Plus de 1,15 million de vues, toutes organiques.</h2>
+    {t("En 2026, le contenu de Stray Dog Media sur Facebook a généré plus de 1,15 million de vues, toutes organiques, auprès d’un public régional bien établi : environ 25 % de ses abonnés Facebook habitent à Ormstown ou à Huntingdon.",
+       "In 2026, Stray Dog Media’s Facebook content generated more than 1.15 million views, all of them organic, with an established regional audience: about one in four of its Facebook followers is based in Ormstown or Huntingdon.", "p", "stats__lead")}
+    <ul class="stats__grid">{stats}</ul>
+    {t("Source : Stray Dog Media · Facebook · Meta Business Suite · 2026. Abonnés : aperçu de l’audience Meta au 31 décembre 2026.",
+       "Source: Stray Dog Media · Facebook · Meta Business Suite · 2026. Followers: Meta audience snapshot as of December 31, 2026.", "p", "stats__source")}
+  </div>
 </section>
 
 <section class="proof" aria-label="Stray Dog Media">

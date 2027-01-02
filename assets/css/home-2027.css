@@ -228,3 +228,22 @@
   .home-2027 .hero__stray { width: min(48vw, 220px); margin: 22px auto -40px; }
   .home-2027 .proof__events li { font-size: 14px; padding: 5px 12px; }
 }
+
+/* ---- 2026 Facebook results (verified, Meta Business Suite) ---- */
+.home-2027 .stats { position: relative; padding: clamp(48px, 7vw, 80px) 0; background: linear-gradient(180deg, rgba(15,15,15,.92), rgba(15,15,15,.78)); border-top: 1px solid var(--line); }
+.home-2027 .stats h2 { max-width: 24ch; }
+.home-2027 .stats__lead { color: var(--smoke); max-width: 64ch; margin-top: 14px; }
+.home-2027 .stats__grid { list-style: none; margin: 34px 0 0; padding: 0; display: grid; grid-template-columns: 1.5fr repeat(4, 1fr); gap: 0; border-top: 4px solid var(--red); }
+.home-2027 .stat { padding: 24px 22px 22px 0; display: flex; flex-direction: column; gap: 6px; border-right: 1px solid var(--line); margin-right: 22px; }
+.home-2027 .stat:last-child { border-right: 0; margin-right: 0; }
+.home-2027 .stat__num { font-weight: 800; font-size: clamp(30px, 3.2vw, 44px); line-height: 1.05; letter-spacing: -0.01em; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.home-2027 .stat:first-child .stat__num { font-size: clamp(40px, 4.6vw, 64px); color: var(--paper); text-shadow: 0 3px 0 var(--red-deep); }
+.home-2027 .stat__label { color: var(--blush); font-weight: 700; font-size: 15px; line-height: 1.35; }
+.home-2027 .stats__source { margin-top: 22px; color: var(--smoke); font-size: 14px; }
+@media (max-width: 1000px) {
+  .home-2027 .stats__grid { grid-template-columns: 1fr 1fr; }
+  .home-2027 .stat { border-right: 0; margin-right: 0; border-bottom: 1px solid var(--line); padding: 20px 12px 18px 0; }
+  .home-2027 .stat:first-child { grid-column: 1 / -1; }
+  .home-2027 .stat:nth-last-child(-n+2) { border-bottom: 0; }
+}
+@media (max-width: 900px) { .home-2027 main > .stats { order: 2; } .home-2027 main > .reel-feature { order: 3; } .home-2027 main > .proof { order: 4; } }
