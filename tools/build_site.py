@@ -98,12 +98,12 @@ PATHS = [
 CASES = [
     dict(tag=("Exposition agricole · promotion et inscriptions", "Agricultural fair · promotion and registration"),
          name=("Exposition de Havelock", "Havelock Fair"),
-         body=("Stray Dog Media a filmé les moments forts de l’édition 2025. strAI a relié les inscriptions en ligne aux feuilles "
-               "de jugement et aux chèques de prix, pour 27 classes et 659 sections.",
-               "Stray Dog Media filmed the fair’s 2025 highlights. strAI connected its online registration to judging sheets "
-               "and prize cheques across 27 classes and 659 sections."),
-         did=[("Film de faits saillants", "Highlights film"), ("Inscriptions reliées au jugement", "Registration linked to judging"), ("Chèques de prix", "Prize cheques")],
-         links=[("https://havelockfair.ca/#film", "Voir le film", "Watch the film"),
+         body=("Stray Dog Media a conçu le site Web bilingue de l’exposition et filmé les moments forts de l’édition 2025. strAI a relié "
+               "les inscriptions en ligne aux feuilles de jugement et aux chèques de prix, pour 27 classes et 659 sections.",
+               "Stray Dog Media built the fair’s bilingual website and filmed its 2025 highlights. strAI connected its online "
+               "registration to judging sheets and prize cheques across 27 classes and 659 sections."),
+         did=[("Site Web bilingue", "Bilingual website"), ("Film de faits saillants", "Highlights film"), ("Inscriptions reliées au jugement", "Registration linked to judging")],
+         links=[("https://havelockfair.ca/", "Voir le site", "Visit the site"), ("https://havelockfair.ca/#film", "Voir le film", "Watch the film"),
                 ("https://strai.ca/examples/havelock-fair/", "Le processus sur strai.ca", "The workflow on strai.ca")]),
     dict(tag=("Producteur agricole · campagne et rapports", "Farm producer · campaign and reporting"),
          name=("Le Boisé St-Jean-Baptiste", "Le Boisé St-Jean-Baptiste"),
@@ -273,6 +273,11 @@ Q_WHEN = ("Quand recevrons-nous le contenu?", "When will we receive the content?
           "Les dates de livraison sont fixées dans la soumission, selon le projet.",
           "Delivery dates are set in the quote, based on the project.")
 
+# Testimonials: empty on purpose. Add approved quotes only (written permission from the client),
+# e.g. dict(quote=("…fr…", "…en…"), name="Name", role=("Rôle, organisation", "Role, organization")).
+# The section appears on the homepage and Work page as soon as this list has one entry.
+TESTIMONIALS = []
+
 HOME_FAQ = [Q_COST, Q_WEB, Q_FUND, Q_STRAI, Q_LANG]
 SERVICES_FAQ = [Q_COST, Q_FUND, Q_TRAVEL, Q_SPONS, Q_ADS, Q_WHEN, Q_LANG]
 
@@ -387,6 +392,22 @@ def cases_grid():
   <p class="case__links">{links}</p>
 </article>''')
     return f'<div class="cases__grid">{"".join(out)}</div>'
+
+
+def testimonials_section():
+    if not TESTIMONIALS:
+        return ""
+    items = "".join(f'''<figure class="testi">
+  <blockquote>{t("« " + x["quote"][0] + " »", "“" + x["quote"][1] + "”", "p")}</blockquote>
+  <figcaption><strong>{esc(x["name"])}</strong> {t(x["role"][0], x["role"][1], "span")}</figcaption>
+</figure>''' for x in TESTIMONIALS)
+    return f'''<section class="section testimonials" id="temoignages">
+  <div class="wrap">
+    {t("TÉMOIGNAGES", "TESTIMONIALS", "p", "kicker")}
+    {t("CE QU’EN DISENT LES CLIENTS", "WHAT CLIENTS SAY", "h2")}
+    <div class="testi__grid">{items}</div>
+  </div>
+</section>'''
 
 
 def steps_list():
@@ -524,7 +545,7 @@ JSONLD = {
     "name": "Stray Dog Media", "url": "https://straydogmedia.ca/",
     "image": "https://straydogmedia.ca/assets/home/og-image.jpg",
     "logo": "https://straydogmedia.ca/assets/home/logo-sdm-2027.png",
-    "telephone": "+1-514-618-6185", "email": "straydogmedia.ca@gmail.com",
+    "telephone": "+1-514-618-6185", "email": "jesse@straydogmedia.ca",
     "address": {"@type": "PostalAddress", "addressLocality": "Ormstown", "addressRegion": "QC", "addressCountry": "CA"},
     "areaServed": "Haut-Saint-Laurent, Québec",
     "description": "Bilingual marketing consultancy and creative studio: strategy, websites, campaigns, photography, video, event coverage and reporting.",
@@ -603,7 +624,7 @@ def shell(page, path, title, desc, body, preload=None):
       {t("Marketing, sites Web, photo et vidéo. Studio bilingue à Ormstown, Haut-Saint-Laurent.", "Marketing, websites, photography and video. A bilingual studio in Ormstown, Haut-Saint-Laurent.", "p")}
     </div>
     <div class="foot__contact">
-      <a href="mailto:straydogmedia.ca@gmail.com">straydogmedia.ca@gmail.com</a>
+      <a href="mailto:jesse@straydogmedia.ca">jesse@straydogmedia.ca</a>
       <a href="tel:+15146186185">514-618-6185</a>
       <p class="foot__social"><a href="https://www.facebook.com/straydogmedia.ca" target="_blank" rel="noopener">Facebook</a> · <a href="https://www.youtube.com/@straydogmedia_ca" target="_blank" rel="noopener">YouTube</a> · <a href="https://www.instagram.com/straydogmedia.ca/" target="_blank" rel="noopener">Instagram</a></p>
     </div>
@@ -716,6 +737,8 @@ def home():
     <p class="work__more"><a href="/work.html">{t("Tout le portfolio →", "Full portfolio →")}</a></p>
   </div>
 </section>
+
+{testimonials_section()}
 
 <section class="section about" id="a-propos">
   <div class="wrap about__in">
@@ -845,6 +868,8 @@ def work():
   </div>
 </section>
 
+{testimonials_section()}
+
 <section class="section latest" id="latest">
   <div class="wrap">
     {t("DERNIÈRES PUBLICATIONS", "LATEST UPLOADS", "p", "kicker")}
@@ -941,7 +966,7 @@ def contact():
     <div class="contact__form">{quote_form(page)}</div>
     <aside class="contact__side">
       {t("DIRECTEMENT", "DIRECTLY", "p", "kicker")}
-      <p class="contact__line"><a href="mailto:straydogmedia.ca@gmail.com">straydogmedia.ca@gmail.com</a></p>
+      <p class="contact__line"><a href="mailto:jesse@straydogmedia.ca">jesse@straydogmedia.ca</a></p>
       <p class="contact__line"><a href="tel:+15146186185">514-618-6185</a></p>
       {t("Basé à Ormstown. Au service du Haut-Saint-Laurent et des environs, en français et en anglais.",
          "Based in Ormstown. Serving the Haut-Saint-Laurent and beyond, in French and English.", "p")}
