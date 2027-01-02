@@ -21,7 +21,7 @@
    ============================================================ */
 window.SDM_CONFIG = {
   LEAD_ENDPOINT: 'https://formspree.io/f/xqerjgop',
-  GA4_ID: '',
+  GA4_ID: 'G-QN2YMKL3X2',
   FUNDING_URL: '',
   INTAKE_URL: ''
 };
