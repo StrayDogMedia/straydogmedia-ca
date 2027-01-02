@@ -7,11 +7,17 @@
                   workflow is built and tested, put its production
                   webhook URL here; the form sends the same fields
                   either way (see README, "Quote form").
-   GA4_ID         Google Analytics 4 measurement ID (G-XXXXXXXXXX).
-                  Empty = no analytics at all. Analytics only loads
-                  after a visitor accepts the consent notice.
+   GA4_ID         Google Analytics 4 measurement ID (G-XXXXXXXXXX) for
+                  straydogmedia.ca. Empty = no analytics at all. Loads
+                  only on straydogmedia.ca, and only after a visitor
+                  accepts the consent notice. Never use strAI's ID.
+   FUNDING_URL    Empty = funding buttons open the quote form with
+                  funding ticked. After strAI releases its funding
+                  questionnaire (and its handoff is verified), set e.g.
+                  'https://strai.ca/?source=sdm&service={service}&lang={lang}#financement'.
    ============================================================ */
 window.SDM_CONFIG = {
   LEAD_ENDPOINT: 'https://formspree.io/f/xqerjgop',
-  GA4_ID: ''
+  GA4_ID: '',
+  FUNDING_URL: ''
 };

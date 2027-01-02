@@ -27,6 +27,7 @@
   var KEY = 'sdm-analytics-consent';
   function loadGA() {
     if (!CFG.GA4_ID || window.gtag) return;
+    if (!/(^|\.)straydogmedia\.ca$/.test(location.hostname)) return;   // never count previews or local copies
     var s = document.createElement('script');
     s.async = true;
     s.src = 'https://www.googletagmanager.com/gtag/js?id=' + encodeURIComponent(CFG.GA4_ID);
@@ -36,7 +37,7 @@
     window.gtag('config', CFG.GA4_ID, { anonymize_ip: true });
   }
   var banner = document.getElementById('consent');
-  if (CFG.GA4_ID && banner) {
+  if (CFG.GA4_ID && banner && /(^|\.)straydogmedia\.ca$/.test(location.hostname)) {
     var choice = null;
     try { choice = localStorage.getItem(KEY); } catch (e) {}
     if (choice === 'granted') loadGA();
@@ -111,15 +112,36 @@
     typeSel.dispatchEvent(new Event('change'));
     var pw = form && form.querySelector('[name=pathway]'); if (pw) pw.value = t;
   }
+  function tick(v) {
+    var b = form && form.querySelector('[name=services][value="' + v + '"]'); if (b) b.checked = true;
+  }
+  function setFunding() {
+    var f = document.getElementById('q-fund'); if (f) { f.checked = true; f.dispatchEvent(new Event('change')); }
+  }
+  // Once strAI's funding questionnaire is released, SDM_CONFIG.FUNDING_URL sends funding buttons there
+  // (e.g. https://strai.ca/?source=sdm&service={service}&lang={lang}#financement). Until then they open the quote form.
+  function fundingLinks() {
+    if (!CFG.FUNDING_URL) return;
+    document.querySelectorAll('[data-fund-service]').forEach(function (a) {
+      a.href = CFG.FUNDING_URL.replace('{service}', encodeURIComponent(a.getAttribute('data-fund-service')))
+                              .replace('{lang}', curLang());
+      a.target = '_blank'; a.rel = 'noopener';
+      a.removeAttribute('data-funding');
+    });
+  }
+  fundingLinks();
+  new MutationObserver(fundingLinks).observe(HTMLEL, { attributes: true, attributeFilter: ['data-lang'] });
   document.addEventListener('click', function (e) {
     var el = e.target.closest('[data-track], [data-quote-type]');
     if (!el) return;
     var qt = el.getAttribute('data-quote-type');
     if (qt) setType(qt);
-    if (el.hasAttribute('data-sprint')) { var sb = form && form.querySelector('[name=services][value=sprint]'); if (sb) sb.checked = true; }
+    var sv = el.getAttribute('data-service'); if (sv) tick(sv);
+    if (el.hasAttribute('data-funding')) setFunding();
     var ev = el.getAttribute('data-track');
     if (ev === 'quote_click') track('quote_click', { location: el.getAttribute('data-track-where') || 'page', project_type: qt || '' });
     if (ev === 'pathway_click') track('pathway_click', { pathway: qt || '' });
+    if (ev === 'funding_click') track('funding_click', { location: el.getAttribute('data-track-where') || 'page', service: el.getAttribute('data-fund-service') || '' });
     if (ev === 'case_click' || ev === 'strai_click') track(ev, { link: (el.getAttribute('href') || '').slice(0, 120) });
     if (ev === 'video_play') {
       var t = el.querySelector('.reel__title');
@@ -130,6 +152,8 @@
   try {
     var qs = new URLSearchParams(location.search);
     if (qs.get('type')) setType(qs.get('type'));
+    qs.getAll('service').forEach(function (v) { if (/^[a-z-]{2,20}$/.test(v)) tick(v); });
+    if (qs.get('funding') === '1') setFunding();
     ['utm_source', 'utm_medium', 'utm_campaign'].forEach(function (k) {
       var f = form && form.querySelector('[name=' + k + ']'); if (f && qs.get(k)) f.value = qs.get(k).slice(0, 100);
     });
@@ -174,8 +198,10 @@
     errBox.textContent = msg; errBox.hidden = false;
     if (field) { field.setAttribute('aria-invalid', 'true'); field.focus(); }
   }
+  var sending = false;
   form.addEventListener('submit', function (e) {
     e.preventDefault();
+    if (sending) return;
     var l = curLang();
     errBox.hidden = true;
     form.querySelectorAll('[aria-invalid]').forEach(function (f) { f.removeAttribute('aria-invalid'); });
@@ -186,20 +212,21 @@
 
     var btn = form.querySelector('[type=submit]');
     var label = btn.innerHTML;
-    btn.disabled = true; btn.textContent = MSG[l].sending;
+    sending = true; btn.disabled = true; btn.textContent = MSG[l].sending;
     var endpoint = CFG.LEAD_ENDPOINT || form.action;
     // Review previews send nothing: they show the success state only.
     var send = CFG.PREVIEW ? Promise.resolve({ ok: true }) : fetch(endpoint, { method: 'POST', body: new FormData(form), headers: { Accept: 'application/json' } });
     send
       .then(function (res) {
         if (!res.ok) throw new Error(String(res.status));
-        track('form_submit_success', { project_type: typeSel ? typeSel.value : '' });
+        var fundF = document.getElementById('q-fund');
+        track('form_submit_success', { project_type: typeSel ? typeSel.value : '', funding: fundF && fundF.checked ? 'yes' : 'no', page: form.querySelector('[name=source_page]').value });
         form.hidden = true;
         var ok = document.getElementById('quote-success');
         ok.hidden = false; ok.focus();
       })
       .catch(function () {
-        btn.disabled = false; btn.innerHTML = label;
+        sending = false; btn.disabled = false; btn.innerHTML = label;
         showErr(MSG[l].fail);
       });
   });

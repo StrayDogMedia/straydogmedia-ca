@@ -13,15 +13,17 @@ Fields sent (multipart form data):
 | `name`, `email` | Required |
 | `organization`, `phone`, `location` | Optional |
 | `project_type` | `event`, `business`, `nonprofit`, `municipal`, `other`, `unsure` |
-| `event_date`, `coverage_length` | Only when project type is `event` |
-| `business_scope` | `one-time`, `ongoing`, `unsure`; only when project type is `business` |
-| `services` | Repeated: `video`, `photo`, `livestream`, `reels`, `interviews`, `unsure` |
-| `budget` | Optional range: `under-1000`, `1000-2500`, `2500-5000`, `over-5000` |
+| `timing`, `budget` | Optional |
+| `coverage_length` | `few-hours`, `full-day`, `multi-day`; only when project type is `event` |
+| `funding_interest` | `yes` when the visitor wants to explore funding |
+| `business_scope` | `one-time`, `ongoing`; only when project type is `business` |
+| `services` | Repeated: `strategy`, `website`, `campaign`, `photo-video`, `event`, `analytics`, `sprint`, `unsure` |
 | `preferred_language` | `fr` or `en` (defaults to the page language) |
 | `message` | Free text |
 | `language` | Language the page was in |
 | `pathway` | Which "What are you working on?" card was clicked, if any |
-| `source_page`, `referrer`, `utm_source`, `utm_medium`, `utm_campaign` | Campaign attribution |
+| `source_page` | `home` or `contact` |
+| `referrer`, `utm_source`, `utm_medium`, `utm_campaign` | Campaign attribution |
 | `_subject`, `_gotcha` | Formspree subject line and spam honeypot |
 
 Outreach links can preselect a path: `https://straydogmedia.ca/?type=event#soumission` (also `business`, `nonprofit`).
@@ -33,9 +35,13 @@ Outreach links can preselect a path: `https://straydogmedia.ca/?type=event#soumi
 3. Put the production webhook URL in `LEAD_ENDPOINT`. The form needs no other change.
 4. Keep Formspree as the fallback until n8n has run cleanly for a while.
 
+## Funding inquiries
+
+Funding buttons (homepage and Services) open the quote form with `funding_interest=yes` ticked, keeping any service and language already chosen. Links can do the same: `/contact.html?funding=1&service=website#soumission`. Once strAI releases its funding questionnaire and the handoff is verified, set `SDM_CONFIG.FUNDING_URL` (pattern `https://strai.ca/?source=sdm&service={service}&lang={lang}#financement`, service = web, event, marketing, digital or training) and the buttons go there instead.
+
 ## Analytics (GA4)
 
-Nothing loads until `SDM_CONFIG.GA4_ID` is set **and** the visitor accepts the consent notice (Québec Law 25: tracking off by default). Declining is remembered.
+Nothing loads until `SDM_CONFIG.GA4_ID` is set, the page is on straydogmedia.ca (previews never count), **and** the visitor accepts the consent notice (Québec Law 25: tracking off by default). Declining is remembered.
 
 Events pushed to `dataLayer` (and to GA4 when loaded):
 
@@ -44,11 +50,13 @@ Events pushed to `dataLayer` (and to GA4 when loaded):
 | `quote_click` | `location` (header, hero, services), `project_type` |
 | `pathway_click` | `pathway` |
 | `form_start` | `project_type` |
-| `form_submit_success` | `project_type` |
+| `form_submit_success` | `project_type`, `funding` (yes/no), `page` |
 | `video_play` | `video` (English title) |
+| `funding_click` | `location`, `service` |
+| `case_click`, `strai_click` | `link` |
 
 All events also carry `page_language`. No names, emails, phone numbers or free text are ever sent. Mark `form_submit_success` as the key event in GA4.
 
-## Rebuilding the homepage
+## Rebuilding the pages
 
-`index.html` is generated: edit `tools/build_home.py`, then run `python3 tools/build_home.py index.html`. Every string is a French/English pair; French is the default, as on the rest of the site. Stray Dog Media is always written in the third person.
+The five public pages are generated: edit `tools/build_site.py`, then run `python3 tools/build_site.py`. Every string is a French/English pair; French is the default, as on the rest of the site. Stray Dog Media is always written in the third person.
