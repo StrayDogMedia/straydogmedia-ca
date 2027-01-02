@@ -144,11 +144,16 @@
 
 /* ---- About ------------------------------------------------ */
 .home-2027 .about { background: rgba(15,15,15,.7); }
-.home-2027 .about__in { display: grid; grid-template-columns: 1fr 1.4fr; gap: 40px; align-items: start; }
+.home-2027 .about__in { display: grid; grid-template-columns: minmax(260px, 0.8fr) 1.2fr; gap: clamp(28px, 5vw, 64px); align-items: center; }
+.home-2027 .about__photo { margin: 0; }
+.home-2027 .about__photo img { display: block; width: 100%; height: auto; border-bottom: 4px solid var(--red); }
+.home-2027 .about__photo figcaption { margin-top: 10px; font-size: 14px; font-weight: 700; color: var(--blush); }
+.home-2027 .about__text h2 { margin-bottom: 18px; }
 .home-2027 .about__text p + p { margin-top: 14px; }
 .home-2027 .about__text p { color: var(--smoke); }
-.home-2027 .about__text p:first-child { color: var(--paper); font-size: 20px; font-weight: 600; }
-@media (max-width: 800px) { .home-2027 .about__in { grid-template-columns: 1fr; gap: 20px; } }
+.home-2027 .about__text h2 + p { color: var(--paper); font-size: 20px; font-weight: 600; }
+.home-2027 .about__text .kicker { color: var(--blush); }
+@media (max-width: 800px) { .home-2027 .about__in { grid-template-columns: 1fr; gap: 24px; } .home-2027 .about__photo { max-width: 340px; } }
 
 /* ---- FAQ -------------------------------------------------- */
 .home-2027 .faq__list { margin-top: 26px; max-width: 860px; }

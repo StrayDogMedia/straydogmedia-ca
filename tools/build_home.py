@@ -480,11 +480,16 @@ def build():
 
 <section class="section about" id="a-propos">
   <div class="wrap about__in">
-    <div>
+    <figure class="about__photo">
+      <img src="/assets/home/jesse-roskies-parade.webp" width="760" height="1111" loading="lazy"
+           alt="Jesse Roskies filme un défilé de Noël en longboard, stabilisateur en main"
+           data-alt-fr="Jesse Roskies filme un défilé de Noël en longboard, stabilisateur en main"
+           data-alt-en="Jesse Roskies filming a Christmas parade from a longboard, gimbal in hand">
+      {t("En longboard, au milieu du défilé.", "On a longboard, in the middle of the parade.", "figcaption")}
+    </figure>
+    <div class="about__text">
       {t("L’HOMME DERRIÈRE LA CAMÉRA", "THE PERSON BEHIND THE CAMERA", "p", "kicker")}
       {t("JESSE ROSKIES, FONDATEUR", "JESSE ROSKIES, FOUNDER", "h2")}
-    </div>
-    <div class="about__text">
       {t("Stray Dog Media, c’est Jesse Roskies. Il vit et travaille à Ormstown, et ses endroits préférés sont les coulisses des événements qui rassemblent la région.",
          "Stray Dog Media is Jesse Roskies. He lives and works in Ormstown, and some of his favourite places are behind the scenes at the events that bring the region together.", "p")}
       {t("Il travaille directement avec les organisateurs, les entreprises locales et les OBNL pour créer du contenu qui montre ce qui les rend uniques et qui reste utile bien après le tournage.",
