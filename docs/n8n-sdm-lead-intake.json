@@ -1,83 +1,184 @@
 {
-  "nodes": [
-    {
-      "parameters": {
-        "httpMethod": "POST",
-        "path": "sdm-lead",
-        "responseMode": "responseNode",
-        "options": { "allowedOrigins": "https://straydogmedia.ca,https://www.straydogmedia.ca" }
-      },
-      "name": "Website form",
-      "type": "n8n-nodes-base.webhook",
-      "typeVersion": 2,
-      "position": [0, 0],
-      "webhookId": "5d1c2b7e-sdm-lead-2027"
-    },
-    {
-      "parameters": { "respondWith": "json", "responseBody": "={\"ok\":true}", "options": {} },
-      "name": "OK",
-      "type": "n8n-nodes-base.respondToWebhook",
-      "typeVersion": 1.1,
-      "position": [220, 0]
-    },
-    {
-      "parameters": {
-        "conditions": {
-          "boolean": [
-            { "value1": "={{ !($json.body._gotcha) && /^[^@\\s]+@[^@\\s]+\\.[^@\\s]+$/.test($json.body.email || '') && !!$json.body.name }}", "value2": true }
-          ]
-        }
-      },
-      "name": "Real lead?",
-      "type": "n8n-nodes-base.if",
-      "typeVersion": 1,
-      "position": [440, 0]
-    },
-    {
-      "parameters": {
-        "resource": "databasePage",
-        "operation": "create",
-        "databaseId": { "__rl": true, "mode": "id", "value": "005d228845df40e48db50962d7820785" },
-        "title": "={{ 'SDM — ' + $('Website form').item.json.body.name + ($('Website form').item.json.body.organization ? ' — ' + $('Website form').item.json.body.organization : '') + ($('Website form').item.json.body.funding_interest ? ' — financement' : '') }}",
-        "propertiesUi": {
-          "propertyValues": [
-            { "key": "Client Name|rich_text", "textContent": "={{ $('Website form').item.json.body.name }}" },
-            { "key": "Client Email|email", "emailValue": "={{ $('Website form').item.json.body.email }}" },
-            { "key": "Client Phone|phone_number", "phoneValue": "={{ $('Website form').item.json.body.phone || '' }}" },
-            { "key": "Location|rich_text", "textContent": "={{ $('Website form').item.json.body.location || '' }}" },
-            { "key": "Business|select", "selectValue": "SDM" },
-            { "key": "Source|select", "selectValue": "Website" },
-            { "key": "Stage|multi_select", "multiSelectValue": ["Lead"] },
-            { "key": "Project Type|select", "selectValue": "Other" },
-            { "key": "Lead Date|date", "date": "={{ $now.toISODate() }}" },
-            { "key": "Notes|rich_text", "textContent": "={{ (() => { const b = $('Website form').item.json.body; const s = [].concat(b.services || b['services[]'] || []).join(', '); return ['straydogmedia.ca (' + (b.language || '?') + ', page ' + (b.source_page || '?') + ')', 'Type: ' + (b.project_type || '—'), 'Services: ' + (s || '—'), 'Funding: ' + (b.funding_interest ? 'yes' : 'no'), 'Timing: ' + (b.timing || '—'), 'Budget: ' + (b.budget || '—'), b.coverage_length ? 'Coverage: ' + b.coverage_length : '', b.business_scope ? 'Scope: ' + b.business_scope : '', 'Reply in: ' + (b.preferred_language || '—'), b.utm_source ? 'UTM: ' + [b.utm_source, b.utm_medium, b.utm_campaign].join(' / ') : '', b.referrer ? 'From: ' + b.referrer : '', '', (b.message || '').slice(0, 1400)].filter(x => x !== '').join('\\n'); })() }}" }
-          ]
-        },
-        "options": {}
-      },
-      "name": "Add to Client Database (SDM)",
-      "type": "n8n-nodes-base.notion",
-      "typeVersion": 2.2,
-      "position": [660, -100]
-    },
-    {
-      "parameters": {
-        "sendTo": "={{ $('Website form').item.json.body.email }}",
-        "subject": "={{ ($('Website form').item.json.body.preferred_language || $('Website form').item.json.body.language) === 'en' ? 'Stray Dog Media received your request' : 'Stray Dog Media a bien reçu votre demande' }}",
-        "emailType": "text",
-        "message": "={{ (($('Website form').item.json.body.preferred_language || $('Website form').item.json.body.language) === 'en') ? ('Hi ' + $('Website form').item.json.body.name + ',\\n\\nThanks for your request. Stray Dog Media has received it and Jesse Roskies will get back to you with next steps and a written quote.\\n\\nTo add anything, just reply to this email.\\n\\nStray Dog Media\\njesse@straydogmedia.ca · 514-618-6185\\nstraydogmedia.ca' + ($('Website form').item.json.body.funding_interest ? '\\n\\nYou asked about funding: Stray Dog Media will look at which programs could apply. No funding is guaranteed.' : '')) : ('Bonjour ' + $('Website form').item.json.body.name + ',\\n\\nMerci pour votre demande. Stray Dog Media l’a bien reçue et Jesse Roskies vous reviendra avec les prochaines étapes et une soumission écrite.\\n\\nPour ajouter quelque chose, répondez simplement à ce courriel.\\n\\nStray Dog Media\\njesse@straydogmedia.ca · 514-618-6185\\nstraydogmedia.ca' + ($('Website form').item.json.body.funding_interest ? '\\n\\nVous avez demandé de l’information sur le financement : Stray Dog Media regardera quels programmes pourraient s’appliquer. Aucun financement n’est garanti.' : '')) }}",
-        "options": { "appendAttribution": false, "senderName": "Stray Dog Media", "replyTo": "jesse@straydogmedia.ca" }
-      },
-      "name": "Bilingual acknowledgement",
-      "type": "n8n-nodes-base.gmail",
-      "typeVersion": 2.1,
-      "position": [880, -100]
+ "nodes": [
+  {
+   "parameters": {
+    "httpMethod": "POST",
+    "path": "sdm-lead",
+    "responseMode": "responseNode",
+    "options": {
+     "allowedOrigins": "https://straydogmedia.ca,https://www.straydogmedia.ca"
     }
-  ],
-  "connections": {
-    "Website form": { "main": [[{ "node": "OK", "type": "main", "index": 0 }]] },
-    "OK": { "main": [[{ "node": "Real lead?", "type": "main", "index": 0 }]] },
-    "Real lead?": { "main": [[{ "node": "Add to Client Database (SDM)", "type": "main", "index": 0 }], []] },
-    "Add to Client Database (SDM)": { "main": [[{ "node": "Bilingual acknowledgement", "type": "main", "index": 0 }]] }
+   },
+   "name": "Website form",
+   "type": "n8n-nodes-base.webhook",
+   "typeVersion": 2,
+   "position": [
+    0,
+    0
+   ],
+   "webhookId": "5d1c2b7e-sdm-lead-2027"
+  },
+  {
+   "parameters": {
+    "respondWith": "json",
+    "responseBody": "={\"ok\":true}",
+    "options": {}
+   },
+   "name": "OK",
+   "type": "n8n-nodes-base.respondToWebhook",
+   "typeVersion": 1.1,
+   "position": [
+    220,
+    0
+   ]
+  },
+  {
+   "parameters": {
+    "conditions": {
+     "boolean": [
+      {
+       "value1": "={{ !($json.body._gotcha) && /^[^@\\s]+@[^@\\s]+\\.[^@\\s]+$/.test($json.body.email || '') && !!$json.body.name }}",
+       "value2": true
+      }
+     ]
+    }
+   },
+   "name": "Real lead?",
+   "type": "n8n-nodes-base.if",
+   "typeVersion": 1,
+   "position": [
+    440,
+    0
+   ]
+  },
+  {
+   "parameters": {
+    "resource": "databasePage",
+    "operation": "create",
+    "databaseId": {
+     "__rl": true,
+     "mode": "id",
+     "value": "005d228845df40e48db50962d7820785"
+    },
+    "title": "={{ 'SDM — ' + $('Website form').item.json.body.name + ($('Website form').item.json.body.organization ? ' — ' + $('Website form').item.json.body.organization : '') + ($('Website form').item.json.body.funding_interest ? ' — financement' : '') }}",
+    "propertiesUi": {
+     "propertyValues": [
+      {
+       "key": "Client Name|rich_text",
+       "textContent": "={{ $('Website form').item.json.body.name }}"
+      },
+      {
+       "key": "Client Email|email",
+       "emailValue": "={{ $('Website form').item.json.body.email }}"
+      },
+      {
+       "key": "Location|rich_text",
+       "textContent": "={{ $('Website form').item.json.body.location || '' }}"
+      },
+      {
+       "key": "Business|select",
+       "selectValue": "SDM"
+      },
+      {
+       "key": "Source|select",
+       "selectValue": "Website"
+      },
+      {
+       "key": "Stage|multi_select",
+       "multiSelectValue": [
+        "Lead"
+       ]
+      },
+      {
+       "key": "Project Type|select",
+       "selectValue": "Other"
+      },
+      {
+       "key": "Lead Date|date",
+       "date": "={{ $now.toISODate() }}"
+      },
+      {
+       "key": "Notes|rich_text",
+       "textContent": "={{ (() => { const b = $('Website form').item.json.body; const s = [].concat(b.services || b['services[]'] || []).join(', '); return ['straydogmedia.ca (' + (b.language || '?') + ', page ' + (b.source_page || '?') + ')', 'Phone: ' + (b.phone || '—'), 'Type: ' + (b.project_type || '—'), 'Services: ' + (s || '—'), 'Funding: ' + (b.funding_interest ? 'yes' : 'no'), 'Timing: ' + (b.timing || '—'), 'Budget: ' + (b.budget || '—'), b.coverage_length ? 'Coverage: ' + b.coverage_length : '', b.business_scope ? 'Scope: ' + b.business_scope : '', 'Reply in: ' + (b.preferred_language || '—'), b.utm_source ? 'UTM: ' + [b.utm_source, b.utm_medium, b.utm_campaign].join(' / ') : '', b.referrer ? 'From: ' + b.referrer : '', '', (b.message || '').slice(0, 1400)].filter(x => x !== '').join('\\n'); })() }}"
+      }
+     ]
+    },
+    "options": {}
+   },
+   "name": "Add to Client Database (SDM)",
+   "type": "n8n-nodes-base.notion",
+   "typeVersion": 2.2,
+   "position": [
+    660,
+    -100
+   ]
+  },
+  {
+   "parameters": {
+    "sendTo": "={{ $('Website form').item.json.body.email }}",
+    "subject": "={{ ($('Website form').item.json.body.preferred_language || $('Website form').item.json.body.language) === 'en' ? 'Stray Dog Media received your request' : 'Stray Dog Media a bien reçu votre demande' }}",
+    "emailType": "text",
+    "message": "={{ (($('Website form').item.json.body.preferred_language || $('Website form').item.json.body.language) === 'en') ? ('Hi ' + $('Website form').item.json.body.name + ',\\n\\nThanks for your request. Stray Dog Media has received it and Jesse Roskies will get back to you with next steps and a written quote.\\n\\nTo add anything, just reply to this email.\\n\\nStray Dog Media\\njesse@straydogmedia.ca · 514-618-6185\\nstraydogmedia.ca' + ($('Website form').item.json.body.funding_interest ? '\\n\\nYou asked about funding: Stray Dog Media will look at which programs could apply. No funding is guaranteed.' : '')) : ('Bonjour ' + $('Website form').item.json.body.name + ',\\n\\nMerci pour votre demande. Stray Dog Media l’a bien reçue et Jesse Roskies vous reviendra avec les prochaines étapes et une soumission écrite.\\n\\nPour ajouter quelque chose, répondez simplement à ce courriel.\\n\\nStray Dog Media\\njesse@straydogmedia.ca · 514-618-6185\\nstraydogmedia.ca' + ($('Website form').item.json.body.funding_interest ? '\\n\\nVous avez demandé de l’information sur le financement : Stray Dog Media regardera quels programmes pourraient s’appliquer. Aucun financement n’est garanti.' : '')) }}",
+    "options": {
+     "appendAttribution": false,
+     "senderName": "Stray Dog Media",
+     "replyTo": "jesse@straydogmedia.ca"
+    }
+   },
+   "name": "Bilingual acknowledgement",
+   "type": "n8n-nodes-base.gmail",
+   "typeVersion": 2.1,
+   "position": [
+    880,
+    -100
+   ]
   }
+ ],
+ "connections": {
+  "Website form": {
+   "main": [
+    [
+     {
+      "node": "OK",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "OK": {
+   "main": [
+    [
+     {
+      "node": "Real lead?",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Real lead?": {
+   "main": [
+    [
+     {
+      "node": "Add to Client Database (SDM)",
+      "type": "main",
+      "index": 0
+     }
+    ],
+    []
+   ]
+  },
+  "Add to Client Database (SDM)": {
+   "main": [
+    [
+     {
+      "node": "Bilingual acknowledgement",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  }
+ }
 }
