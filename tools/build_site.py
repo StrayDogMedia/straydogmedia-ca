@@ -597,7 +597,7 @@ def shell(page, path, title, desc, body, preload=None):
   <link rel="stylesheet" href="/assets/css/components.css?v=player2">
   <link rel="stylesheet" href="/assets/css/home-2027.css?v=2">
   {jsonld}
-  <script src="/assets/js/site-config.js?v=3"></script>
+  <script src="/assets/js/site-config.js?v=4"></script>
 </head>
 <body class="home-2027 page-{page}">
 <a class="skip" href="#main" data-fr="Aller au contenu" data-en="Skip to content">Aller au contenu</a>
