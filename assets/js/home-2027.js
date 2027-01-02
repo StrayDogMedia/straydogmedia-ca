@@ -116,9 +116,11 @@
     if (!el) return;
     var qt = el.getAttribute('data-quote-type');
     if (qt) setType(qt);
+    if (el.hasAttribute('data-sprint')) { var sb = form && form.querySelector('[name=services][value=sprint]'); if (sb) sb.checked = true; }
     var ev = el.getAttribute('data-track');
     if (ev === 'quote_click') track('quote_click', { location: el.getAttribute('data-track-where') || 'page', project_type: qt || '' });
     if (ev === 'pathway_click') track('pathway_click', { pathway: qt || '' });
+    if (ev === 'case_click' || ev === 'strai_click') track(ev, { link: (el.getAttribute('href') || '').slice(0, 120) });
     if (ev === 'video_play') {
       var t = el.querySelector('.reel__title');
       track('video_play', { video: t ? t.getAttribute('data-en') : '' });

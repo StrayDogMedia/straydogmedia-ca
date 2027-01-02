@@ -41,18 +41,23 @@ def li(fr, en):
     return t(fr, en, "li")
 
 # ---------------------------------------------------------------- content
+# Positioning (Jan 1, 2027): bilingual marketing consultancy and creative
+# studio for small businesses, events, non-profits and community groups.
+# Photo and video stay at the heart of it; strAI is the sister technology
+# and automation studio. Public claims: verified or approved only (see the
+# Notion implementation brief).
+
 HERO = dict(
-    kicker=("COUVERTURE D’ÉVÉNEMENTS · WEBDIFFUSION · CRÉATION DE CONTENU",
-            "EVENT COVERAGE · LIVESTREAMING · CONTENT CREATION"),
+    kicker=("MARKETING · SITES WEB · PHOTO ET VIDÉO", "MARKETING · WEBSITES · PHOTO & VIDEO"),
     h1=("AU CŒUR<br>DE L’ACTION", "RIGHT IN<br>THE ACTION"),
-    sub=("L’événement dure une fin de semaine. Le contenu travaille pour vous toute l’année.",
-         "The event lasts a weekend. The content works for you all year."),
-    body=("De la barrière du rodéo à l’arène du derby, Stray Dog Media capte les moments qui rassemblent les gens, "
-          "puis en fait du matériel promotionnel pour votre prochain événement, vos commanditaires et votre communauté.",
-          "From the chute gate to the derby pit, Stray Dog Media captures the moments that bring people together "
-          "and turns them into marketing material for your next event, your sponsors and your community."),
-    place=("Basé à Ormstown. Au service du Haut-Saint-Laurent et des environs.",
-           "Based in Ormstown. Serving the Haut-Saint-Laurent and beyond."),
+    sub=("Du marketing pour les entreprises locales, les événements et les OBNL.",
+         "Marketing for local businesses, events and non-profits."),
+    body=("Stray Dog Media planifie votre campagne, crée votre site Web et réalise les photos et les vidéos qui lui donnent vie, "
+          "de la barrière du rodéo jusqu’à la vitrine de votre commerce.",
+          "Stray Dog Media plans the campaign, builds the website and creates the photos and video that bring it to life, "
+          "from the chute gate to your storefront."),
+    place=("Bilingue. Basé à Ormstown. Au service du Haut-Saint-Laurent et des environs.",
+           "Bilingual. Based in Ormstown. Serving the Haut-Saint-Laurent and beyond."),
 )
 
 STATS = [
@@ -63,59 +68,83 @@ STATS = [
     dict(n=100, plus=False, pct=True, fr="de vues organiques", en="organic views"),
 ]
 
-PROOF = [
-    ("Basé à Ormstown", "Based in Ormstown"),
-    ("Bilingue · français et anglais", "Bilingual · French and English"),
-    ("Webdiffusion sur YouTube et Facebook", "Livestreams to YouTube and Facebook"),
-    ("Vidéo, photo et reels", "Video, photo and reels"),
-]
-COVERED = [
-    ("Foire de Huntingdon", "Huntingdon Fair"),
-    ("Rodéo Pro d’Ormstown", "Ormstown Pro Rodeo"),
-    ("Défilé de la Foire d’Ormstown", "Ormstown Fair Parade"),
-    ("Défilé du père Noël de Howick", "Howick Santa Claus Parade"),
-    ("Jour du Souvenir à Ormstown", "Ormstown Remembrance Day"),
-    ("La Grande Marche", "La Grande Marche"),
-    ("Course Rudolph", "Rudolph Run"),
-]
-
 PATHS = [
     dict(id="organisateurs", type="event",
          title=("Vous organisez un événement", "You run an event"),
-         body=("Faites la promotion de votre événement, rejoignez plus de monde et offrez plus de valeur à vos commanditaires.",
-               "Promote your event, reach more people and give your sponsors more value."),
-         cta=("Planifier la couverture", "Plan your event coverage")),
+         body=("Promotion avant, couverture pendant, contenu pour vos commanditaires après. Webdiffusion en option.",
+               "Promotion before, coverage during, content for your sponsors after. Livestreaming optional."),
+         cta=("Planifier votre événement", "Plan your event")),
     dict(id="entreprises", type="business",
          title=("Vous avez une entreprise", "You run a business"),
-         body=("Du contenu professionnel qui garde votre entreprise visible entre deux promotions.",
-               "Professional content that keeps your business visible between promotions."),
-         cta=("Parler de votre contenu", "Talk about your content")),
+         body=("Un plan clair, un site qui convertit et du contenu qui garde votre entreprise visible toute l’année.",
+               "A clear plan, a website that converts and content that keeps your business visible all year."),
+         cta=("Planifier votre marketing", "Plan your marketing")),
     dict(id="obnl", type="nonprofit",
          title=("Vous représentez un OBNL", "You represent a non-profit"),
-         body=("Montrez à votre communauté, à vos donateurs et à vos partenaires ce que leur appui rend possible.",
-               "Show your community, donors and partners what their support makes possible."),
+         body=("Des récits, des vidéos et un site qui montrent à vos donateurs et partenaires ce que leur appui rend possible.",
+               "Stories, video and a website that show donors and partners what their support makes possible."),
          cta=("Raconter votre histoire", "Tell your story")),
 ]
 
-BENEFITS = [
-    ("Attirez la foule de l’an prochain", "Build next year’s crowd",
-     "Donnez aux gens une raison d’inscrire votre événement à leur calendrier. Films de faits saillants, reels promotionnels et réactions de la foule font vivre l’expérience avant même la mise en vente des billets.",
-     "Give people a reason to put your event on their calendar. Highlight films, promo reels and crowd reactions bring the experience to life before tickets go on sale."),
-    ("Plus de visibilité pour vos commanditaires", "More exposure for your sponsors",
-     "Prolongez la visibilité des commanditaires au-delà du site avec des vidéos à leur image, des entrevues et du contenu qu’ils peuvent partager sur leurs propres réseaux. Si le forfait comprend une diffusion sur la page Facebook de Stray Dog Media, votre événement rejoint aussi son public régional.",
-     "Extend sponsor visibility beyond the grounds with branded videos, interviews and content sponsors can share on their own channels. If the package includes publication on Stray Dog Media’s Facebook Page, your event also reaches its established regional audience."),
-    ("Au-delà des clôtures", "Reach beyond the gates",
-     "La webdiffusion amène l’action à ceux qui ne peuvent pas être là : familles, anciens résidents et fans, où qu’ils soient.",
-     "Livestreaming brings the action to people who can’t be there: families, former residents and fans, wherever they are."),
-    ("Tirez plus de chaque événement", "Get more from every event",
-     "Une seule fin de semaine devient une banque de photos, de vidéos et de formats courts pour vos annonces, votre recrutement, vos levées de fonds et la campagne de l’an prochain.",
-     "One weekend becomes a library of photos, videos and short clips for announcements, recruitment, fundraising and next year’s campaign."),
-    ("Donnez aux clients une raison de venir", "Give customers a reason to visit",
-     "Présentez votre entreprise, vos produits et les gens derrière le comptoir avec du contenu authentique, produit ici.",
-     "Introduce your business, your products and the people behind the counter with authentic, locally produced content."),
-    ("Montrez l’impact de votre travail", "Show the impact of your work",
-     "Entrevues, récits de style documentaire et témoignages aident donateurs, partenaires et bailleurs de fonds à comprendre la différence que vous faites.",
-     "Interviews, documentary-style stories and testimonials help donors, partners and funders understand the difference you make."),
+CASES = [
+    dict(tag=("Exposition agricole · promotion et inscriptions", "Agricultural fair · promotion and registration"),
+         name="Exposition de Havelock / Havelock Fair",
+         body=("Stray Dog Media a filmé les moments forts de l’édition 2025. strAI a ensuite relié les inscriptions en ligne de la foire "
+               "aux feuilles de jugement et aux chèques de prix, pour 27 classes et 659 sections.",
+               "Stray Dog Media filmed the fair’s 2025 highlights. strAI then connected its online registration to judging sheets "
+               "and prize cheques across 27 classes and 659 sections."),
+         did=[("Film de faits saillants", "Highlights film"), ("Inscriptions en ligne reliées au jugement", "Online registration linked to judging"), ("Chèques de prix", "Prize cheques")],
+         links=[("https://havelockfair.ca/#film", "Voir le film", "Watch the film"),
+                ("https://strai.ca/examples/havelock-fair/", "Voir le processus sur strai.ca", "See the workflow on strai.ca")]),
+    dict(tag=("Producteur agricole · campagne et rapports", "Farm producer · campaign and reporting"),
+         name="Le Boisé St-Jean-Baptiste",
+         body=("Stray Dog Media a créé des reels de Noël et des modèles Canva réutilisables. Avec strAI, les ventes et l’activité en ligne "
+               "sont réunies dans un rapport bilingue privé que la propriétaire consulte sur son téléphone.",
+               "Stray Dog Media created Christmas reels and reusable Canva templates. With strAI, sales and online activity now come "
+               "together in one private bilingual report the owner checks on her phone."),
+         did=[("Reels saisonniers", "Seasonal reels"), ("Modèles Canva", "Canva templates"), ("Rapport bilingue privé", "Private bilingual report")],
+         links=[("https://strai.ca/examples/le-boise/", "Lire l’histoire sur strai.ca", "Read the story on strai.ca")]),
+]
+
+SERVICES = [
+    ("Stratégie et consultation marketing", "Marketing strategy and consultation",
+     "Qui rejoindre, avec quel message, sur quels canaux, et dans quel ordre. Un plan que vous pouvez suivre.",
+     "Who to reach, with what message, on which channels and in what order. A plan you can actually follow."),
+    ("Conception et développement Web", "Website design and development",
+     "Des sites bilingues, rapides et faits pour transformer les visiteurs en demandes.",
+     "Bilingual, fast websites built to turn visitors into inquiries."),
+    ("Campagnes et médias sociaux", "Campaigns and social media",
+     "Campagnes saisonnières, lancements et calendriers de contenu, avec les modèles pour publier vous-même.",
+     "Seasonal campaigns, launches and content calendars, with templates so you can post yourself."),
+    ("Photo et vidéo", "Photography and video",
+     "Vidéos promotionnelles, reels, portraits et photos de produits, tournés au plus près de l’action.",
+     "Promo videos, reels, portraits and product photos, shot right up close to the action."),
+    ("Couverture d’événements et webdiffusion", "Event coverage and livestreaming",
+     "Films de faits saillants, photos, contenu pour commanditaires et diffusion en direct sur YouTube et Facebook.",
+     "Highlight films, photos, sponsor content and live broadcasts to YouTube and Facebook."),
+    ("Analytique et rapports", "Analytics and performance reporting",
+     "Des rapports simples qui montrent ce qui fonctionne, pour décider de la suite.",
+     "Simple reports that show what’s working, so you can decide what comes next."),
+]
+
+SPRINT = dict(
+    price_fr="1 250 $", price_en="$1,250",
+    items=[("Un lieu, un public, un appel à l’action", "One location, one audience, one call to action"),
+           ("Jusqu’à 3 heures de tournage", "Up to 3 hours of filming"),
+           ("Trois vidéos verticales de 15 à 45 secondes", "Three vertical videos, 15 to 45 seconds"),
+           ("Sous-titres dans une langue convenue", "Captions in one agreed language"),
+           ("Une ronde de révisions", "One round of revisions")],
+)
+
+STEPS = [
+    ("Planifier", "Plan", "Un appel pour comprendre votre objectif, votre public et votre budget. Vous recevez une soumission écrite.",
+     "A call to understand your goal, audience and budget. A written quote follows."),
+    ("Bâtir", "Build", "Le site, la campagne ou le calendrier de contenu prend forme, avec vous à chaque étape.",
+     "The website, campaign or content calendar takes shape, with you at every step."),
+    ("Créer", "Create", "Tournage, photo et montage, au cœur de l’action, sans nuire au déroulement de votre journée.",
+     "Filming, photos and editing, right in the action, without getting in the way of your day."),
+    ("Mesurer", "Measure", "Un rapport clair sur ce qui a fonctionné, pour préparer la prochaine étape.",
+     "A clear report on what worked, to plan the next step."),
 ]
 
 WORK = [
@@ -139,50 +168,43 @@ WORK = [
          cat=("OBNL", "Non-profit"), title=("Jardin communautaire", "Community Garden")),
 ]
 
-SERVICES = [
-    dict(type="event", name=("COUVERTURE D’ÉVÉNEMENTS", "EVENT COVERAGE"),
-         tag=("Chaque moment compte.", "Make every moment count."),
-         items=[("Vidéographie sur place", "On-site videography"), ("Photographie d’événement", "Event photography"),
-                ("Film de faits saillants", "Highlight film"), ("Reels pour les réseaux sociaux", "Social media reels"),
-                ("Webdiffusion en option", "Optional livestreaming")]),
-    dict(type="business", name=("SPRINT DE CONTENU", "CONTENT SPRINT"),
-         tag=("Une série de vidéos prêtes à publier, en un seul tournage.", "A batch of ready-to-post videos from one shoot."),
-         items=[("Tournage sur place", "On-location shoot"), ("Courtes vidéos verticales", "Short vertical videos"),
-                ("Sous-titres", "Captions"), ("Prêt à publier", "Ready to publish")]),
-    dict(type="nonprofit", name=("RÉCITS COMMUNAUTAIRES", "COMMUNITY STORYTELLING"),
-         tag=("Montrez pourquoi votre travail compte.", "Show people why your work matters."),
-         items=[("Entrevues", "Interviews"), ("Mini-documentaires", "Mini-documentaries"),
-                ("Vidéos de levée de fonds", "Fundraising videos"), ("Récits d’impact", "Impact stories")]),
+COVERED = [
+    ("Foire de Huntingdon", "Huntingdon Fair"),
+    ("Rodéo Pro d’Ormstown", "Ormstown Pro Rodeo"),
+    ("Défilé de la Foire d’Ormstown", "Ormstown Fair Parade"),
+    ("Défilé du père Noël de Howick", "Howick Santa Claus Parade"),
+    ("Jour du Souvenir à Ormstown", "Ormstown Remembrance Day"),
+    ("La Grande Marche", "La Grande Marche"),
+    ("Course Rudolph", "Rudolph Run"),
 ]
 
 FAQ = [
-    ("Combien coûte une couverture?", "How much does coverage cost?",
-     "Chaque projet est chiffré selon sa portée : la date, le lieu, la durée de la couverture et ce qui doit être livré. Demandez une soumission et le prix vous revient par écrit avant toute réservation.",
-     "Each project is priced on its scope: the date, the location, how long the coverage runs and what needs to be delivered. Request a quote and the price comes back in writing before anything is booked."),
+    ("Combien ça coûte?", "How much does it cost?",
+     "Chaque projet est chiffré selon sa portée. Le Sprint de contenu a un prix fixe de lancement; pour le reste, décrivez votre projet et le prix vous revient par écrit avant toute réservation.",
+     "Each project is priced on its scope. The Content Sprint has a fixed pilot price; for everything else, describe the project and the price comes back in writing before anything is booked."),
+    ("Stray Dog Media fait-il des sites Web?", "Does Stray Dog Media build websites?",
+     "Oui. De la page d’atterrissage au site bilingue complet, relié à vos formulaires de demande et à vos rapports.",
+     "Yes. From a single landing page to a full bilingual site, connected to your inquiry forms and reporting."),
+    ("Quelle est la différence avec strAI?", "What’s the difference with strAI?",
+     "Stray Dog Media s’occupe du marketing, des sites Web, de la photo et de la vidéo. strAI, l’atelier techno de Jesse Roskies, s’occupe de l’automatisation et de l’IA. Les deux peuvent travailler ensemble sur un même projet.",
+     "Stray Dog Media handles marketing, websites, photography and video. strAI, Jesse Roskies’s technology studio, handles automation and AI. The two can work together on the same project."),
     ("Jusqu’où Stray Dog Media se déplace-t-il?", "How far does Stray Dog Media travel?",
      "Stray Dog Media est basé à Ormstown et couvre le Haut-Saint-Laurent et les régions voisines. Les déplacements plus lointains sont chiffrés à part.",
      "Stray Dog Media is based in Ormstown and covers the Haut-Saint-Laurent and nearby regions. Travel further afield is quoted separately."),
     ("Le service est-il offert en français et en anglais?", "Is the service available in French and English?",
-     "Oui. Les échanges se font en français ou en anglais, et les sous-titres peuvent être dans l’une ou l’autre langue. Des versions bilingues peuvent être ajoutées à la soumission.",
-     "Yes. Communication happens in French or English, and captions can be in either language. Bilingual versions can be added to a quote."),
+     "Oui. Les échanges se font en français ou en anglais. Sous-titres et textes dans l’une ou l’autre langue; des versions bilingues peuvent être ajoutées à la soumission.",
+     "Yes. Communication happens in French or English. Captions and copy in either language; bilingual versions can be added to a quote."),
     ("Nos commanditaires peuvent-ils être mis en valeur?", "Can our sponsors be featured?",
      "Oui. Entrevues de commanditaires, plans de leurs logos et résumés à leur image peuvent faire partie de la couverture.",
      "Yes. Sponsor interviews, logo shots and branded recaps can be built into the coverage."),
-    ("Photo et vidéo en même temps?", "Photo and video at the same time?",
-     "Oui. La photographie et la vidéo d’un événement peuvent être couvertes ensemble.",
-     "Yes. Event photography and video can be covered together."),
-    ("Pouvons-nous utiliser les images dans nos publicités?", "Can we use the footage in our own advertising?",
+    ("Pouvons-nous utiliser le contenu dans nos publicités?", "Can we use the content in our own advertising?",
      "L’utilisation est précisée dans chaque soumission. L’usage en publicité payante se discute et s’entend dès le départ.",
      "Usage is spelled out in each quote. Use in paid advertising is discussed and agreed up front."),
-    ("Quand recevrons-nous le contenu?", "When will we receive the content?",
-     "Les dates de livraison sont fixées dans la soumission, selon le projet.",
-     "Delivery dates are set in the quote, based on the project."),
 ]
 
-# ---------------------------------------------------------------- page
 def build():
-    nav_links = [("#realisations", "Réalisations", "Work"), ("#services", "Services", "Services"),
-                 ("#a-propos", "À propos", "About"), ("#faq", "FAQ", "FAQ")]
+    nav_links = [("#services", "Services", "Services"), ("#projets", "Projets", "Case studies"),
+                 ("#realisations", "Réalisations", "Work"), ("#a-propos", "Qui est Stray?", "Who is Stray?"), ("#faq", "FAQ", "FAQ")]
     nav = "".join(f'<a href="{h}" data-fr="{esc(fr)}" data-en="{esc(en)}">{fr}</a>' for h, fr, en in nav_links)
 
     def fmt_fr(n):
@@ -193,7 +215,6 @@ def build():
         attrs = f'data-count="{x["n"]}"' + (' data-plus="1"' if x["plus"] else "") + (' data-pct="1"' if x.get("pct") else "")
         return f'''<li class="stat"><span class="stat__num" {attrs}>{num}</span>{t(x["fr"], x["en"], "span", "stat__label")}</li>'''
     stats = "".join(stat(x) for x in STATS)
-    proof = "".join(t(fr, en, "li") for fr, en in PROOF)
     covered = "".join(t(fr, en, "li") for fr, en in COVERED)
 
     paths = "".join(f'''<article class="path" id="{p["id"]}">
@@ -202,20 +223,30 @@ def build():
   <a class="path__cta" href="#soumission" data-quote-type="{p["type"]}" data-track="pathway_click">{t(p["cta"][0] + " →", p["cta"][1] + " →")}</a>
 </article>''' for p in PATHS)
 
-    benefits = "".join(f'''<article class="benefit">
-  <div class="benefit__num">{i:02d}</div>
-  {t(b[0], b[1], "h3")}
-  {t(b[2], b[3], "p")}
-</article>''' for i, b in enumerate(BENEFITS, 1))
+    def case(c):
+        links = " ".join(f'<a href="{u}" target="_blank" rel="noopener" data-track="case_click">{t(fr + " →", en + " →")}</a>' for u, fr, en in c["links"])
+        did = "".join(t(a, b, "li") for a, b in c["did"])
+        return f'''<article class="case">
+  {t(c["tag"][0], c["tag"][1], "p", "case__tag")}
+  <h3>{c["name"]}</h3>
+  {t(c["body"][0], c["body"][1], "p", "case__body")}
+  <ul class="case__did">{did}</ul>
+  <p class="case__links">{links}</p>
+</article>'''
+    cases = "".join(case(c) for c in CASES)
+
+    services = "".join(f'''<article class="svc">
+  <div class="svc__num">{i:02d}</div>
+  {t(a, b, "h3")}
+  {t(c, d, "p")}
+</article>''' for i, (a, b, c, d) in enumerate(SERVICES, 1))
+
+    sprint_items = "".join(t(a, b, "li") for a, b in SPRINT["items"])
+
+    steps = "".join(f'''<li class="step"><span class="step__num">{i:02d}</span>{t(a, b, "h3")}{t(c, d, "p")}</li>'''
+                    for i, (a, b, c, d) in enumerate(STEPS, 1))
 
     work = "".join(reel(w["href"], w["img"], w["alt"], w["cat"], w["title"], w["preview"]) for w in WORK)
-
-    services = "".join(f'''<article class="service">
-  {t(s["name"][0], s["name"][1], "h3")}
-  {t(s["tag"][0], s["tag"][1], "p", "service__tag")}
-  <ul>{"".join(li(a, b) for a, b in s["items"])}</ul>
-  <a class="btn btn--ghost" href="#soumission" data-quote-type="{s["type"]}" data-track="quote_click" data-track-where="services">{t("Demander une soumission", "Request a quote")}</a>
-</article>''' for s in SERVICES)
 
     faq = "".join(f'''<details class="faq__item">
   <summary>{t(q[0], q[1])}</summary>
@@ -252,6 +283,7 @@ def build():
       {opt("", "Choisir…", "Choose…")}
       {opt("event", "Événement", "Event")}
       {opt("business", "Entreprise", "Business")}
+      {opt("website", "Site Web", "Website")}
       {opt("nonprofit", "OBNL / organisme", "Non-profit / organization")}
       {opt("municipal", "Municipalité", "Municipality")}
       {opt("other", "Autre", "Other")}
@@ -285,11 +317,13 @@ def build():
   <fieldset class="services-pick">
     {t("Services qui vous intéressent", "Services you’re interested in", "legend")}
     <div class="checks">
-      {chk("services", "video", "Vidéo", "Video")}
-      {chk("services", "photo", "Photo", "Photo")}
-      {chk("services", "livestream", "Webdiffusion", "Livestream")}
-      {chk("services", "reels", "Reels / formats courts", "Reels / short-form")}
-      {chk("services", "interviews", "Entrevues / documentaire", "Interviews / documentary")}
+      {chk("services", "strategy", "Stratégie marketing", "Marketing strategy")}
+      {chk("services", "website", "Site Web", "Website")}
+      {chk("services", "campaign", "Campagne / médias sociaux", "Campaign / social media")}
+      {chk("services", "photo-video", "Photo / vidéo", "Photo / video")}
+      {chk("services", "event", "Couverture d’événement / webdiffusion", "Event coverage / livestream")}
+      {chk("services", "analytics", "Analytique / rapports", "Analytics / reporting")}
+      {chk("services", "sprint", "Sprint de contenu", "Content Sprint")}
       {chk("services", "unsure", "Je ne sais pas encore ce qu’il me faut", "I’m not sure what I need yet")}
     </div>
   </fieldset>
@@ -325,18 +359,18 @@ def build():
         "logo": "https://straydogmedia.ca/assets/home/logo-sdm-2027.png",
         "telephone": "+1-514-618-6185", "email": "straydogmedia.ca@gmail.com",
         "address": {"@type": "PostalAddress", "addressLocality": "Ormstown", "addressRegion": "QC", "addressCountry": "CA"},
-        "areaServed": "Haut-Saint-Laurent, Québec", "founder": {"@type": "Person", "name": "Jesse Roskies"},
+        "areaServed": "Haut-Saint-Laurent, Québec", "description": "Bilingual marketing consultancy and creative studio: strategy, websites, campaigns, photography, video, event coverage and reporting.", "founder": {"@type": "Person", "name": "Jesse Roskies"},
         "knowsLanguage": ["fr", "en"],
         "sameAs": ["https://www.facebook.com/straydogmedia.ca", "https://www.youtube.com/@straydogmedia_ca",
                    "https://www.instagram.com/straydogmedia.ca/"],
     }
 
-    desc_fr = ("Couverture d’événements, webdiffusion et contenu vidéo dans le Haut-Saint-Laurent. Stray Dog Media, basé à Ormstown, "
-               "aide organisateurs, entreprises et OBNL à promouvoir leurs événements et leur travail toute l’année.")
-    desc_en = ("Event coverage, livestreaming and video content in the Haut-Saint-Laurent. Stray Dog Media, based in Ormstown, "
-               "helps organizers, businesses and non-profits promote their events and their work all year.")
-    title_fr = "Stray Dog Media — Vidéo d’événements, webdiffusion et contenu | Haut-Saint-Laurent"
-    title_en = "Stray Dog Media — Event video, livestreaming and content | Haut-Saint-Laurent"
+    desc_fr = ("Marketing, sites Web, photo et vidéo pour les entreprises, les événements et les OBNL du Haut-Saint-Laurent. "
+               "Stray Dog Media, studio bilingue basé à Ormstown : stratégie, campagnes, couverture d’événements et rapports.")
+    desc_en = ("Marketing, websites, photography and video for businesses, events and non-profits in the Haut-Saint-Laurent. "
+               "Stray Dog Media, a bilingual studio based in Ormstown: strategy, campaigns, event coverage and reporting.")
+    title_fr = "Stray Dog Media — Marketing, sites Web, photo et vidéo | Haut-Saint-Laurent"
+    title_en = "Stray Dog Media — Marketing, websites, photo and video | Haut-Saint-Laurent"
 
     return f'''<!DOCTYPE html>
 <html lang="fr" data-lang="fr" data-theme="dark"
@@ -399,8 +433,8 @@ def build():
     {t(HERO["sub"][0], HERO["sub"][1], "p", "hero__sub")}
     {t(HERO["body"][0], HERO["body"][1], "p", "hero__body")}
     <div class="hero__btns">
-      <a class="btn btn--red btn--lg" href="#soumission" data-track="quote_click" data-track-where="hero">{t("Obtenir une soumission", "Get a quote")}</a>
-      <a class="btn btn--ghost btn--lg" href="#realisations">{t("Voir les réalisations", "See the work")}</a>
+      <a class="btn btn--red btn--lg" href="#soumission" data-track="quote_click" data-track-where="hero">{t("Planifier votre projet", "Plan your project")}</a>
+      <a class="btn btn--ghost btn--lg" href="#projets">{t("Voir les projets", "See the case studies")}</a>
     </div>
     {t(HERO["place"][0], HERO["place"][1], "p", "hero__place")}
   </div>
@@ -417,30 +451,12 @@ def build():
     {t("En 2026, le contenu de Stray Dog Media sur Facebook a généré plus de 1,15 million de vues, toutes organiques, auprès d’un public régional bien établi : environ 25 % de ses abonnés Facebook habitent à Ormstown ou à Huntingdon.",
        "In 2026, Stray Dog Media’s Facebook content generated more than 1.15 million views, all of them organic, with an established regional audience: about one in four of its Facebook followers is based in Ormstown or Huntingdon.", "p", "stats__lead")}
     <ul class="stats__grid">{stats}</ul>
-    {t("Source : Stray Dog Media · Facebook · Meta Business Suite · 2026. Abonnés : aperçu de l’audience Meta au 31 décembre 2026.",
-       "Source: Stray Dog Media · Facebook · Meta Business Suite · 2026. Followers: Meta audience snapshot as of December 31, 2026.", "p", "stats__source")}
+    {t("Source : Stray Dog Media · Facebook · Meta Business Suite · 2026. Abonnés : aperçu de l’audience Meta au 31 décembre 2026. Résultats de la page de Stray Dog Media, pas de ceux de ses clients.",
+       "Source: Stray Dog Media · Facebook · Meta Business Suite · 2026. Followers: Meta audience snapshot as of December 31, 2026. Results for Stray Dog Media’s own Page, not client results.", "p", "stats__source")}
   </div>
 </section>
 
-<section class="proof" aria-label="Stray Dog Media">
-  <div class="wrap">
-    <ul class="proof__facts">{proof}</ul>
-    {t("ÉVÉNEMENTS COUVERTS PAR STRAY DOG MEDIA", "EVENTS STRAY DOG MEDIA HAS COVERED", "p", "kicker proof__kicker")}
-    <ul class="proof__events">{covered}</ul>
-  </div>
-</section>
-
-<section class="section reel-feature" id="bande-demo">
-  <div class="wrap">
-    {t("BANDE DÉMO", "SHOWREEL", "p", "kicker")}
-    {t("VOYEZ-LE EN ACTION", "SEE IT IN ACTION", "h2")}
-    {reel("https://youtu.be/wqWkRep6uC8", "/assets/portfolio/recap-2025.jpg", "Stray Dog Media 2025 recap",
-          ("Rétrospective", "Showreel"), ("Rétrospective 2025", "2025 Year in Review"),
-          "/assets/portfolio/recap-2025.mp4", "reel--featured")}
-  </div>
-</section>
-
-<section class="section paths" id="projets">
+<section class="section paths" id="votre-projet">
   <div class="wrap">
     {t("VOTRE PROJET", "YOUR PROJECT", "p", "kicker")}
     {t("SUR QUOI TRAVAILLEZ-VOUS?", "WHAT ARE YOU WORKING ON?", "h2")}
@@ -448,33 +464,76 @@ def build():
   </div>
 </section>
 
-<section class="section benefits" id="pourquoi">
+<section class="section cases" id="projets">
   <div class="wrap">
-    {t("CE QUE LA VIDÉO FAIT POUR VOUS", "WHAT THE VIDEO DOES FOR YOU", "p", "kicker")}
-    {t("DE LA VIDÉO QUI A UN TRAVAIL À FAIRE", "VIDEO WITH A JOB TO DO", "h2")}
-    <div class="benefits__grid">{benefits}</div>
-  </div>
-</section>
-
-<section class="section work" id="realisations">
-  <div class="wrap">
-    {t("RÉALISATIONS", "WORK", "p", "kicker")}
-    {t("VOYEZ DE QUOI VOTRE ÉVÉNEMENT POURRAIT AVOIR L’AIR", "SEE WHAT YOUR EVENT COULD LOOK LIKE", "h2")}
-    {t("Des estrades jusqu’au plancher, Stray Dog Media capte les moments dont les gens se souviennent, au plus près de l’action, et en fait du contenu qu’ils auront envie de partager.",
-       "From the grandstands to the ground floor, Stray Dog Media captures the moments people remember, right up close to the action, and turns them into content people want to share.", "p", "lead")}
-    <div class="work__grid">{work}</div>
-    <p class="work__more"><a href="/work.html">{t("Tout le portfolio →", "Full portfolio →")}</a>
-      <a href="https://www.youtube.com/@straydogmedia_ca" target="_blank" rel="noopener">{t("La chaîne YouTube →", "The YouTube channel →")}</a></p>
+    {t("PROJETS", "CASE STUDIES", "p", "kicker")}
+    {t("LE MARKETING, LA CRÉATION ET LA TECHNO, ENSEMBLE", "MARKETING, CREATIVE AND TECHNOLOGY, TOGETHER", "h2")}
+    {t("Deux projets où la vidéo, le contenu et les outils de strAI travaillent pour le même objectif.",
+       "Two projects where video, content and strAI’s tools work toward the same goal.", "p", "lead")}
+    <div class="cases__grid">{cases}</div>
   </div>
 </section>
 
 <section class="section services" id="services">
   <div class="wrap">
     {t("SERVICES", "SERVICES", "p", "kicker")}
-    {t("TROIS FAÇONS DE TRAVAILLER ENSEMBLE", "THREE WAYS TO WORK TOGETHER", "h2")}
-    <div class="services__grid">{services}</div>
-    {t("Chaque projet est chiffré selon sa portée. Décrivez ce dont vous avez besoin et une soumission écrite suit.",
-       "Every project is priced on its scope. Describe what you need and a written quote follows.", "p", "services__note")}
+    {t("TOUT CE QU’IL FAUT POUR ÊTRE VU", "EVERYTHING IT TAKES TO BE SEEN", "h2")}
+    {t("Un seul partenaire, du plan jusqu’au contenu, en français et en anglais. La photo et la vidéo restent au cœur de tout.",
+       "One partner from the plan to the content, in French and English. Photography and video stay at the heart of it.", "p", "lead")}
+    <div class="svc__grid">{services}</div>
+
+    <div class="sprint" id="sprint">
+      <div class="sprint__head">
+        {t("POUR COMMENCER", "EASY FIRST STEP", "p", "kicker")}
+        {t("SPRINT DE CONTENU", "CONTENT SPRINT", "h3", "sprint__title")}
+        {t("Des vidéos prêtes à publier, en un seul tournage.", "Ready-to-post videos from a single shoot.", "p", "sprint__tag")}
+        <p class="sprint__price"><span data-fr="{esc(SPRINT["price_fr"])}" data-en="{esc(SPRINT["price_en"])}">{SPRINT["price_fr"]}</span>
+          {t("prix de lancement", "pilot price", "span", "sprint__note")}</p>
+      </div>
+      <ul class="sprint__list">{sprint_items}</ul>
+      <div class="sprint__cta">
+        <a class="btn btn--red btn--lg" href="#soumission" data-quote-type="business" data-sprint="1" data-track="quote_click" data-track-where="sprint">{t("Réserver un sprint", "Book a sprint")}</a>
+        {t("Vous publiez sur vos comptes. Versions bilingues, lieux supplémentaires, fichiers bruts et publicité payante en sus. Portée et taxes confirmées dans la soumission écrite.",
+           "You post on your own accounts. Bilingual versions, extra locations, raw files and paid ads are extra. Scope and taxes confirmed in the written quote.", "p", "sprint__fine")}
+      </div>
+    </div>
+
+    <aside class="strai-band">
+      <div>
+        {t("AUTOMATISATION ET IA", "AUTOMATION AND AI", "p", "kicker")}
+        {t("Besoin que vos formulaires, vos rapports ou vos suivis se fassent tout seuls?", "Need your forms, reports or follow-ups to run themselves?", "h3")}
+        {t("C’est le travail de strAI, l’atelier techno de Jesse Roskies. Stray Dog Media fait le marketing; strAI bâtit les outils derrière.",
+           "That’s strAI, Jesse Roskies’s technology studio. Stray Dog Media does the marketing; strAI builds the tools behind it.", "p")}
+      </div>
+      <a class="btn btn--ghost" href="https://strai.ca" target="_blank" rel="noopener" data-track="strai_click">{t("Visiter strai.ca →", "Visit strai.ca →")}</a>
+    </aside>
+  </div>
+</section>
+
+<section class="section steps" id="comment">
+  <div class="wrap">
+    {t("COMMENT ÇA FONCTIONNE", "HOW IT WORKS", "p", "kicker")}
+    {t("DU PREMIER APPEL AU RAPPORT FINAL", "FROM FIRST CALL TO FINAL REPORT", "h2")}
+    <ol class="steps__list">{steps}</ol>
+  </div>
+</section>
+
+<section class="section work" id="realisations">
+  <div class="wrap">
+    {t("RÉALISATIONS", "WORK", "p", "kicker")}
+    {t("AU PLUS PRÈS DE L’ACTION", "RIGHT UP CLOSE", "h2")}
+    {t("La photo et la vidéo sont au cœur de Stray Dog Media. Ce qui distingue le travail, c’est la proximité : dans l’arène, contre le mur du derby, au milieu du défilé.",
+       "Photography and video are at the heart of Stray Dog Media. What sets the work apart is how close it gets: inside the arena, at the derby pit wall, in the middle of the parade.", "p", "lead")}
+    <div class="work__feature">
+    {reel("https://youtu.be/wqWkRep6uC8", "/assets/portfolio/recap-2025.jpg", "Stray Dog Media 2025 recap",
+          ("Rétrospective", "Showreel"), ("Rétrospective 2025", "2025 Year in Review"),
+          "/assets/portfolio/recap-2025.mp4", "reel--featured")}
+    </div>
+    <div class="work__grid">{work}</div>
+    <p class="work__more"><a href="/work.html">{t("Tout le portfolio →", "Full portfolio →")}</a>
+      <a href="https://www.youtube.com/@straydogmedia_ca" target="_blank" rel="noopener">{t("La chaîne YouTube →", "The YouTube channel →")}</a></p>
+    {t("ÉVÉNEMENTS COUVERTS PAR STRAY DOG MEDIA", "EVENTS STRAY DOG MEDIA HAS COVERED", "p", "kicker work__covered-k")}
+    <ul class="work__covered">{covered}</ul>
   </div>
 </section>
 
@@ -492,10 +551,10 @@ def build():
       {t("QUI EST STRAY?", "WHO IS STRAY?", "h2")}
       {t("Stray Dog Media, c’est Jesse Roskies. Il vit et travaille à Ormstown, et ses endroits préférés sont les coulisses des événements qui rassemblent la région.",
          "Stray Dog Media is Jesse Roskies. He lives and works in Ormstown, and some of his favourite places are behind the scenes at the events that bring the region together.", "p")}
-      {t("Il travaille directement avec les organisateurs, les entreprises locales et les OBNL pour créer du contenu qui montre ce qui les rend uniques et qui reste utile bien après le tournage.",
-         "He works directly with organizers, local businesses and non-profits to create content that shows what makes them special and stays useful long after the cameras stop.", "p")}
-      {t("De la planification au montage final, c’est avec lui que vous travaillez. Pas d’agence entre les deux.",
-         "From planning the shoot to delivering the final edit, he’s the one you work with. No agency in between.", "p")}
+      {t("Formé en marketing, il planifie les campagnes, bâtit les sites et tient la caméra. Il travaille directement avec les organisateurs, les entreprises locales et les OBNL pour créer ce qui montre ce qui les rend uniques, et qui reste utile bien après le tournage.",
+         "With a background in marketing, he plans the campaigns, builds the websites and holds the camera. He works directly with organizers, local businesses and non-profits to create work that shows what makes them special and stays useful long after the shoot.", "p")}
+      {t("Du premier appel au rapport final, c’est avec lui que vous travaillez. Pas d’agence entre les deux.",
+         "From the first call to the final report, he’s the one you work with. No agency in between.", "p")}
     </div>
   </div>
 </section>
@@ -511,8 +570,8 @@ def build():
 <section class="cta-band" id="soumission">
   <div class="wrap cta-band__in">
     {t("LANCEZ VOTRE PROJET", "PUT YOUR PROJECT IN MOTION", "h2")}
-    {t("Un événement à planifier? Une entreprise à promouvoir? L’histoire de votre organisme à raconter? Décrivez le projet : Stray Dog Media vous aidera à déterminer quoi filmer, ce qu’il faut et combien ça coûte.",
-       "Planning an event? Promoting a business? Telling your organization’s story? Describe the project and Stray Dog Media will help work out what to capture, what you need and what it will cost.", "p")}
+    {t("Un événement à promouvoir, un site à refaire, une campagne à lancer ou une histoire à raconter? Décrivez le projet : Stray Dog Media vous aidera à déterminer ce qu’il faut et combien ça coûte.",
+       "An event to promote, a website to rebuild, a campaign to launch or a story to tell? Describe the project and Stray Dog Media will help work out what you need and what it will cost.", "p")}
   </div>
   <div class="wrap">{form}</div>
 </section>
@@ -523,7 +582,7 @@ def build():
   <div class="wrap foot__in">
     <div>
       <img src="/assets/home/logo-sdm-2027.png" alt="Stray Dog Media" width="170" height="40">
-      {t("Couverture d’événements, webdiffusion et contenu. Ormstown, Haut-Saint-Laurent.", "Event coverage, livestreaming and content. Ormstown, Haut-Saint-Laurent.", "p")}
+      {t("Marketing, sites Web, photo et vidéo. Studio bilingue à Ormstown, Haut-Saint-Laurent.", "Marketing, websites, photography and video. A bilingual studio in Ormstown, Haut-Saint-Laurent.", "p")}
     </div>
     <div class="foot__contact">
       <a href="mailto:straydogmedia.ca@gmail.com">straydogmedia.ca@gmail.com</a>
