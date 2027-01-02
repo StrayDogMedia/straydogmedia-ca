@@ -489,13 +489,13 @@ def build():
     </figure>
     <div class="about__text">
       {t("L’HOMME DERRIÈRE LA CAMÉRA", "THE PERSON BEHIND THE CAMERA", "p", "kicker")}
-      {t("PAS D’AGENCE ENTRE LES DEUX", "NO AGENCY IN BETWEEN", "h2")}
+      {t("QUI EST STRAY?", "WHO IS STRAY?", "h2")}
       {t("Stray Dog Media, c’est Jesse Roskies. Il vit et travaille à Ormstown, et ses endroits préférés sont les coulisses des événements qui rassemblent la région.",
          "Stray Dog Media is Jesse Roskies. He lives and works in Ormstown, and some of his favourite places are behind the scenes at the events that bring the region together.", "p")}
       {t("Il travaille directement avec les organisateurs, les entreprises locales et les OBNL pour créer du contenu qui montre ce qui les rend uniques et qui reste utile bien après le tournage.",
          "He works directly with organizers, local businesses and non-profits to create content that shows what makes them special and stays useful long after the cameras stop.", "p")}
-      {t("De la planification au montage final, c’est avec lui que vous travaillez.",
-         "From planning the shoot to delivering the final edit, he’s the one you work with.", "p")}
+      {t("De la planification au montage final, c’est avec lui que vous travaillez. Pas d’agence entre les deux.",
+         "From planning the shoot to delivering the final edit, he’s the one you work with. No agency in between.", "p")}
     </div>
   </div>
 </section>
