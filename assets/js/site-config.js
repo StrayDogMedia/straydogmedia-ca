@@ -11,6 +11,9 @@
                   straydogmedia.ca. Empty = no analytics at all. Loads
                   only on straydogmedia.ca, and only after a visitor
                   accepts the consent notice. Never use strAI's ID.
+   INTAKE_URL     Empty = off. Set to 'https://seneca.strai.ca/webhook/sdm-lead' once
+                  the n8n "SDM — Website lead intake" workflow is active:
+                  each request is also filed in Notion and acknowledged.
    FUNDING_URL    Empty = funding buttons open the quote form with
                   funding ticked. After strAI releases its funding
                   questionnaire (and its handoff is verified), set e.g.
@@ -19,5 +22,6 @@
 window.SDM_CONFIG = {
   LEAD_ENDPOINT: 'https://formspree.io/f/xqerjgop',
   GA4_ID: '',
-  FUNDING_URL: ''
+  FUNDING_URL: '',
+  INTAKE_URL: ''
 };

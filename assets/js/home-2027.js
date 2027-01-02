@@ -216,6 +216,11 @@
     var endpoint = CFG.LEAD_ENDPOINT || form.action;
     // Review previews send nothing: they show the success state only.
     var send = CFG.PREVIEW ? Promise.resolve({ ok: true }) : fetch(endpoint, { method: 'POST', body: new FormData(form), headers: { Accept: 'application/json' } });
+    // Copy to the n8n intake (Notion lead + bilingual acknowledgement). Fire-and-forget: Formspree stays the
+    // delivery that counts, so a sleeping n8n host never loses a lead. Off while SDM_CONFIG.INTAKE_URL is empty.
+    if (!CFG.PREVIEW && CFG.INTAKE_URL) {
+      try { fetch(CFG.INTAKE_URL, { method: 'POST', body: new FormData(form), mode: 'no-cors', keepalive: true }).catch(function () {}); } catch (err) {}
+    }
     send
       .then(function (res) {
         if (!res.ok) throw new Error(String(res.status));
